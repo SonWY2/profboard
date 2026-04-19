@@ -279,6 +279,7 @@ Python 앱을 import해서 인프로세스로 replay 한다.
 - test client or in-process request driver
 
 `asgi_replay`는 FastAPI 계열에서 가치가 높지만 framework coupling이 있으므로, adapter layer가 충분히 성숙할 때 본격 확장한다.
+FastAPI target은 route wrapper/helper를 재사용해 `X-ProfBoard-Route` / `X-ProfBoard-Method`를 노출할 수 있다.
 
 ---
 
@@ -307,7 +308,7 @@ Python 앱을 import해서 인프로세스로 replay 한다.
 | `pyinstrument` | supported | wrapper / ingest | request-focused |
 | `viztracer` | supported | wrapper | timeline-friendly |
 | `scalene` | supported | wrapper / ingest | line + memory |
-| `memray` | planned | ingest / postprocess | allocation / leak |
+| `memray` | supported | wrapper / ingest / postprocess | allocation / leak; pytest_profile uses Memray runner and stats JSON normalization |
 | `austin` | planned | live attach | CPU sampling |
 | `pyroscope` | planned | remote / stream | service integration |
 

@@ -309,6 +309,7 @@ requests:
   - name: search basic
     method: GET
     path: /v1/search?q=test
+    route: /v1/search
     headers: {}
   - name: create item
     method: POST
@@ -317,6 +318,8 @@ requests:
       name: sample
       price: 10
 ```
+
+`route`는 선택적 canonical route label이다. `path`와 별개로 저장되며, query string은 route key에서 제외한다.
 
 `server.mode` 값:
 
@@ -369,7 +372,7 @@ baseline:
   select: latest_successful_same_scenario
 ```
 
-MVP에서는 schema와 validation만 먼저 추가하고, 실행은 Phase 2에서 구현한다.
+MVP에서는 `profiler.name: py-spy`가 기본이고, `profiler.name: memray`를 지정하면 scenario-group runner가 Memray capture/stats pipeline을 사용한다. `memray` 경로에서는 `output_format`이 무시된다.
 
 ---
 
@@ -405,9 +408,12 @@ requests:
   - name: search basic
     method: GET
     path: /v1/search?q=test
+    route: /v1/search
 ```
 
 이 mode는 DB mocking과 fake auth에 가장 편하지만 framework coupling이 크므로 Phase 3 이후로 둔다.
+
+FastAPI 계열 앱은 ProfBoard의 route wrapper/helper를 재사용하면 `X-ProfBoard-Route` / `X-ProfBoard-Method` 헤더를 함께 노출할 수 있다.
 
 ---
 

@@ -8,12 +8,12 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import urlsplit
 
 from backend.app.schemas import ScenarioRequestStep, ScenarioRunRequest
 from backend.app.services.route_metrics import build_route_metrics, summarize_route_metrics
 from backend.app.services.scoring import compute_hot_score, severity_from_score
 from backend.app.storage.run_store import RunStore
+from backend.app.utils.route_labels import normalize_route_label, route_label_from_headers, route_label_from_path
 
 
 RequestExecutor = Callable[[str, ScenarioRequestStep, int], dict[str, Any]]
@@ -46,7 +46,7 @@ def run_scenario(
         for request_index, step in enumerate(req.requests):
             attempt_index += 1
             execution = executor(req.base_url, step, req.timeout_seconds)
-            route = _route_from_path(step.path)
+            route = _route_from_execution(execution, step=step)
             request_url = execution.get("url") or _join_url(req.base_url, step.path)
 
             request_records.append(
@@ -259,24 +259,28 @@ def execute_http_request(base_url: str, step: ScenarioRequestStep, timeout_secon
         with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
             response_body = response.read()
             duration_ms = round((time.perf_counter() - started) * 1000.0, 4)
+            response_headers = dict(response.headers.items())
             return {
                 "url": url,
                 "status_code": response.getcode(),
                 "duration_ms": duration_ms,
-                "response_headers": dict(response.headers.items()),
+                "response_headers": response_headers,
                 "response_body": response_body.decode("utf-8", errors="replace"),
                 "error": None,
+                "route": route_label_from_headers(response_headers),
             }
     except urllib.error.HTTPError as exc:
         response_body = exc.read()
         duration_ms = round((time.perf_counter() - started) * 1000.0, 4)
+        response_headers = dict(exc.headers.items()) if exc.headers else {}
         return {
             "url": url,
             "status_code": exc.code,
             "duration_ms": duration_ms,
-            "response_headers": dict(exc.headers.items()) if exc.headers else {},
+            "response_headers": response_headers,
             "response_body": response_body.decode("utf-8", errors="replace"),
             "error": None,
+            "route": route_label_from_headers(response_headers),
         }
     except Exception as exc:  # pragma: no cover - defensive network failure path
         duration_ms = round((time.perf_counter() - started) * 1000.0, 4)
@@ -350,10 +354,19 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
             handle.write("\n")
 
 
-def _route_from_path(path: str) -> str:
-    parsed = urlsplit(path)
-    route = parsed.path or path
-    return route if route.startswith("/") else f"/{route}"
+def _route_from_execution(execution: dict[str, Any], *, step: ScenarioRequestStep) -> str:
+    execution_route = normalize_route_label(execution.get("route"))
+    if execution_route:
+        return execution_route
+
+    header_route = route_label_from_headers(execution.get("response_headers"))
+    if header_route:
+        return header_route
+
+    if step.route is not None:
+        return step.route
+
+    return route_label_from_path(step.path)
 
 
 def _join_url(base_url: str, path: str) -> str:

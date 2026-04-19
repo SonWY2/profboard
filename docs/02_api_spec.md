@@ -530,6 +530,7 @@ aggregate run에 저장된 `artifacts/scenario_group.json` 내용을 반환한�
     {
       "method": "GET",
       "path": "/v1/search?q=test",
+      "route": "/v1/search",
       "headers": {},
       "json": null,
       "body": null
@@ -560,6 +561,8 @@ aggregate run에 저장된 `artifacts/scenario_group.json` 내용을 반환한�
 - `repeat`는 request list 전체를 순서대로 반복한다.
 - `base_run_id`가 있으면 replay 결과를 baseline run과 비교해 route regression issue를 추가한다.
 - `requests.jsonl`와 `responses.jsonl`을 raw artifact로 보존하고, `normalized/route_metrics.json`도 함께 저장한다.
+- 각 request는 선택적으로 `route`를 가질 수 있다. `route`는 canonical route label이며 query string은 route key에서 제외한다.
+- live app가 `X-ProfBoard-Route` 응답 헤더를 내보내면 scenario runner가 그 값을 canonical route label로 사용한다.
 
 ---
 
@@ -682,7 +685,9 @@ aggregate run에 저장된 `artifacts/scenario_group.json` 내용을 반환한�
   "run_id": "search_pyspy_001",
   "label": "search py-spy capture",
   "scenario": "search_smoke",
-  "target": "pid:12345"
+  "target": "pid:12345",
+  "route": "/v1/search",
+  "method": "GET"
 }
 ```
 
@@ -704,11 +709,64 @@ aggregate run에 저장된 `artifacts/scenario_group.json` 내용을 반환한�
 - raw artifact는 `runs/<run_id>/artifacts/<profiler>/` 아래에 보존한다.
 - normalized 결과는 기존 `runs/<run_id>/normalized/*` 계약으로 저장한다.
 - `normalized/route_metrics.json`와 versioned `artifacts/manifest.json`을 함께 저장한다.
+- `route`와 `method`는 선택 필드이며, 요청 단위 context를 알고 있을 때만 보낸다.
+- `route` 또는 `method`가 있으면 raw artifact나 adapter가 route 정보를 제공하지 않은 sample에만 fallback route metadata로 적용한다.
+- 이 context는 `/profiles/ingest` 요청에 한정되며 raw artifact metadata 또는 `raw_metadata`가 아니다.
 - Memray `.bin`은 직접 ingest하지 않고 `memray stats --json`으로 export한 JSON을 ingest한다.
 
 ---
 
-## 16) CI artifact import
+## 16) Memray profile runner
+
+### POST `/profiles/memray/run`
+`memray run`으로 Python target을 실행하고, 생성된 capture에서 `memray stats --json`을 만든 뒤 stats JSON을 기존 Memray adapter로 ingest한다. 요청의 `generate_flamegraph`가 `true`이면 `memray flamegraph` HTML도 생성해 manifest에 함께 기록한다.
+
+요청:
+```json
+{
+  "command": "python -m pytest -q tests/test_suite.py",
+  "project_root": "/abs/project",
+  "cwd": "/abs/project/tests",
+  "run_id": "alloc_memray_001",
+  "label": "allocation smoke",
+  "scenario": "alloc_smoke",
+  "target": "pytest -q tests/test_suite.py",
+  "generate_flamegraph": true
+}
+```
+
+응답:
+```json
+{
+  "run_id": "alloc_memray_001",
+  "status": "created",
+  "profiler": "memray",
+  "artifact_path": ".../runs/alloc_memray_001/artifacts/memray/memray.stats.json",
+  "capture_path": ".../runs/alloc_memray_001/artifacts/memray/memray.bin",
+  "flamegraph_path": ".../runs/alloc_memray_001/artifacts/memray/flamegraph.html",
+  "manifest_path": ".../runs/alloc_memray_001/artifacts/manifest.json",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}
+```
+
+메모:
+- `project_root`는 `cwd`가 상대 경로일 때 기준점으로 쓰인다.
+- `project_root`를 생략하면 현재 작업 디렉터리 `.`를 기준점으로 사용한다.
+- `generate_flamegraph=false`이면 `memray flamegraph` 단계와 manifest entry를 생략한다.
+- `command`는 shell을 거치지 않고 `shlex.split` 후 `memray run` 옵션 뒤에 붙는 Python target argv로 해석한다.
+- `route` 또는 `method`가 있으면 stats adapter가 route 정보를 제공하지 않은 sample에만 fallback route metadata로 적용한다.
+- manifest는 `capture`, `profile_input`(stats JSON), `flamegraph` 역할을 함께 기록한다.
+- 성공 시 `runs/<run_id>/artifacts/memray/memray.bin`, `memray.stats.json`, optional `flamegraph.html`을 보존한다.
+- manifest는 기존 ingest 계약에 맞춰 `raw_artifact_path`와 `source_artifact_path`를 adapter parse input인 `memray.stats.json`으로 기록한다.
+- raw capture인 `memray.bin`은 artifact entry `role=capture`로 보존한다.
+- manifest artifact roles는 `capture`, `profile_input`, optional `flamegraph`, `normalized/*`를 포함한다.
+- subprocess returncode가 0이 아니거나 expected artifact가 생성되지 않으면 `400`을 반환하며 normalized run은 생성하지 않는다.
+
+---
+
+## 17) CI artifact import
 
 ### POST `/ci/import`
 요청:
@@ -751,7 +809,7 @@ aggregate run에 저장된 `artifacts/scenario_group.json` 내용을 반환한�
 
 ---
 
-## 17) Watch mode
+## 18) Watch mode
 
 ### POST `/watch/start`
 요청:
@@ -819,7 +877,7 @@ Watch session을 종료한다. sessions는 `runs/.sessions/watch/`에 저장되�
 
 ---
 
-## 18) Live attach session
+## 19) Live attach session
 
 ### POST `/profiles/attach`
 요청:
@@ -829,7 +887,9 @@ Watch session을 종료한다. sessions는 `runs/.sessions/watch/`에 저장되�
   "pid": 12345,
   "run_id": "search_live_001",
   "duration_seconds": 30,
-  "execute": true
+  "execute": true,
+  "route": "/v1/search",
+  "method": "GET"
 }
 ```
 
@@ -851,3 +911,8 @@ Watch session을 종료한다. sessions는 `runs/.sessions/watch/`에 저장되�
 
 ### POST `/profiles/sessions/{session_id}/stop`
 실행 중인 profiler subprocess를 종료하고 세션 상태를 `stopped`로 저장한다.
+
+메모:
+- `route`와 `method`는 선택 필드이며, attach가 한 요청 또는 한 route 구간을 대상으로 실행될 때만 보낸다.
+- `route` 또는 `method`가 있으면 profiler artifact에서 route 정보를 얻지 못한 sample에만 fallback route metadata로 적용한다.
+- 이 context는 `/profiles/attach` 요청에 한정되며 raw artifact metadata 또는 `raw_metadata`가 아니다.

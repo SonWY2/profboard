@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from backend.app.schemas import ScenarioRequestStep, ScenarioRunRequest
@@ -111,6 +113,111 @@ def test_run_scenario_persists_request_and_response_artifacts(tmp_path):
     assert manifest["profiler"] == "scenario_runner"
     assert manifest["raw_artifact_path"].endswith("/artifacts/scenario/requests.jsonl")
     assert "normalized/route_metrics.json" in manifest["normalized_files"]
+
+
+def test_run_scenario_uses_explicit_route_label_for_route_metrics(tmp_path):
+    store = RunStore(runs_dir=tmp_path / "runs")
+    durations = [14.0]
+
+    def fake_executor(base_url: str, step: ScenarioRequestStep, timeout_seconds: int):
+        assert step.path == "/v1/search?q=test"
+        duration_ms = durations.pop(0)
+        return {
+            "url": f"{base_url.rstrip('/')}/{step.path.lstrip('/')}",
+            "status_code": 200,
+            "duration_ms": duration_ms,
+            "response_headers": {"content-type": "application/json"},
+            "response_body": "{\"ok\": true}",
+            "error": None,
+        }
+
+    result = run_scenario(
+        store,
+        ScenarioRunRequest(
+            base_url="http://example.test",
+            scenario="search_smoke",
+            target="uvicorn examples.fastapi_app.app.main:app",
+            repeat=1,
+            requests=[ScenarioRequestStep(method="GET", path="/v1/search?q=test", route="/search?cache=1")],
+            run_id="scenario_route_override",
+            label="Scenario Route Override",
+        ),
+        request_executor=fake_executor,
+    )
+
+    assert result["status"] == "created"
+    assert result["route_metric_count"] == 1
+
+    requests_path = store.run_dir("scenario_route_override") / "artifacts" / "scenario" / "requests.jsonl"
+    requests_record = json.loads(requests_path.read_text(encoding="utf-8").strip())
+    assert requests_record["path"] == "/v1/search?q=test"
+    assert requests_record["route"] == "/search"
+
+    profile_samples = store.read_json("scenario_route_override", "normalized/profile_samples.json")
+    assert profile_samples[0]["route"] == "/search"
+    assert profile_samples[0]["method"] == "GET"
+
+    route_metrics = store.read_json("scenario_route_override", "normalized/route_metrics.json")
+    assert route_metrics[0]["route"] == "/search"
+    assert route_metrics[0]["request_count"] == 1
+
+    manifest = store.read_json("scenario_route_override", "artifacts/manifest.json")
+    assert manifest["normalized_files"] == [
+        "normalized/edges.json",
+        "normalized/issues.json",
+        "normalized/line_metrics.json",
+        "normalized/profile_samples.json",
+        "normalized/route_metrics.json",
+        "normalized/summary.json",
+        "normalized/symbol_metrics.json",
+        "normalized/symbols.json",
+    ]
+
+
+def test_run_scenario_prefers_route_from_response_headers(tmp_path):
+    store = RunStore(runs_dir=tmp_path / "runs")
+    durations = [16.0]
+
+    def fake_executor(base_url: str, step: ScenarioRequestStep, timeout_seconds: int):
+        assert step.path == "/v1/items/42?include=details"
+        duration_ms = durations.pop(0)
+        return {
+            "url": f"{base_url.rstrip('/')}/{step.path.lstrip('/')}",
+            "status_code": 200,
+            "duration_ms": duration_ms,
+            "response_headers": {"X-ProfBoard-Route": "/v1/items/{item_id}", "X-ProfBoard-Method": "GET"},
+            "response_body": "{\"ok\": true}",
+            "error": None,
+        }
+
+    result = run_scenario(
+        store,
+        ScenarioRunRequest(
+            base_url="http://example.test",
+            scenario="search_smoke",
+            target="uvicorn examples.fastapi_app.app.main:app",
+            repeat=1,
+            requests=[ScenarioRequestStep(method="GET", path="/v1/items/42?include=details")],
+            run_id="scenario_route_header",
+            label="Scenario Route Header",
+        ),
+        request_executor=fake_executor,
+    )
+
+    assert result["status"] == "created"
+    assert result["route_metric_count"] == 1
+
+    requests_path = store.run_dir("scenario_route_header") / "artifacts" / "scenario" / "requests.jsonl"
+    request_record = json.loads(requests_path.read_text(encoding="utf-8").splitlines()[0])
+    assert request_record["path"] == "/v1/items/42?include=details"
+    assert request_record["route"] == "/v1/items/{item_id}"
+
+    profile_samples = store.read_json("scenario_route_header", "normalized/profile_samples.json")
+    assert profile_samples[0]["route"] == "/v1/items/{item_id}"
+
+    route_metrics = store.read_json("scenario_route_header", "normalized/route_metrics.json")
+    assert route_metrics[0]["route"] == "/v1/items/{item_id}"
+    assert route_metrics[0]["request_count"] == 1
 
 
 def test_run_scenario_rejects_empty_request_list(tmp_path):

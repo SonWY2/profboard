@@ -55,6 +55,9 @@
   "file_path": "examples/fastapi_app/app/services.py",
   "line_no": 53,
   "cpu_pct": 18.1,
+  "python_cpu_pct": 12.4,
+  "native_cpu_pct": 5.7,
+  "copy_mb_per_s": 14.2,
   "wall_ms": 9.7,
   "alloc_mb": 64.0,
   "leak_score": 0.87

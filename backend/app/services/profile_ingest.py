@@ -23,6 +23,9 @@ class ProfileIngestService:
         label: str | None = None,
         scenario: str | None = None,
         target: str | None = None,
+        route: str | None = None,
+        method: str | None = None,
+        additional_artifacts: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         adapter = get_adapter(profiler)
         source = Path(artifact_path).expanduser().resolve()
@@ -43,6 +46,7 @@ class ProfileIngestService:
             "baseline_of": None,
             "tools_used": [adapter.name],
         }
+        _apply_sample_context(normalized.profile_samples, route=route, method=method)
         route_metrics = build_route_metrics(
             normalized.profile_samples,
             normalized.issues,
@@ -62,6 +66,29 @@ class ProfileIngestService:
             issues=normalized.issues,
         )
         normalized_files = self.store.list_existing_normalized_files(run_id)
+        artifact_entries = [
+            {
+                "path": str(artifact),
+                "kind": "raw",
+                "profiler": adapter.name,
+                "role": "profile_input",
+                "content_type": _content_type_for(artifact),
+                "size_bytes": artifact.stat().st_size if artifact.exists() else None,
+            },
+            *[
+                {
+                    "path": path,
+                    "kind": "normalized",
+                    "profiler": adapter.name,
+                    "role": Path(path).stem,
+                    "content_type": "application/json",
+                    "size_bytes": None,
+                }
+                for path in normalized_files
+            ],
+        ]
+        if additional_artifacts:
+            artifact_entries.extend(additional_artifacts)
         self.store.write_artifact_manifest(
             run_id,
             {
@@ -70,27 +97,7 @@ class ProfileIngestService:
                 "raw_artifact_path": str(artifact),
                 "source_artifact_path": str(source),
                 "raw_metadata": normalized.raw_metadata,
-                "artifacts": [
-                    {
-                        "path": str(artifact),
-                        "kind": "raw",
-                        "profiler": adapter.name,
-                        "role": "profile_input",
-                        "content_type": _content_type_for(artifact),
-                        "size_bytes": artifact.stat().st_size if artifact.exists() else None,
-                    },
-                    *[
-                        {
-                            "path": path,
-                            "kind": "normalized",
-                            "profiler": adapter.name,
-                            "role": Path(path).stem,
-                            "content_type": "application/json",
-                            "size_bytes": None,
-                        }
-                        for path in normalized_files
-                    ],
-                ],
+                "artifacts": _dedupe_artifact_entries(artifact_entries),
                 "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "normalized_files": normalized_files,
             },
@@ -119,3 +126,30 @@ def _content_type_for(path: Path) -> str:
     if path.suffix.lower() == ".json":
         return "application/json"
     return "application/octet-stream"
+
+
+def _apply_sample_context(
+    profile_samples: list[dict[str, Any]],
+    *,
+    route: str | None = None,
+    method: str | None = None,
+) -> None:
+    context = {"route": route, "method": method}
+    context = {key: value for key, value in context.items() if value is not None}
+    if not context:
+        return
+
+    for sample in profile_samples:
+        for key, value in context.items():
+            if sample.get(key) is None:
+                sample[key] = value
+
+
+def _dedupe_artifact_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    deduped: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        path = entry.get("path")
+        if not isinstance(path, str) or not path:
+            continue
+        deduped[path] = entry
+    return list(deduped.values())

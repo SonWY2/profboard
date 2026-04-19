@@ -619,7 +619,7 @@ def test_scenario_replay_endpoint_creates_run_and_artifacts(api_client, monkeypa
             "target": "uvicorn examples.fastapi_app.app.main:app",
             "repeat": 4,
             "timeout_seconds": 5,
-            "requests": [{"method": "GET", "path": "/v1/search", "headers": {}}],
+            "requests": [{"method": "GET", "path": "/v1/search?q=test", "route": "/search?cache=1", "headers": {}}],
         },
     )
 
@@ -636,12 +636,18 @@ def test_scenario_replay_endpoint_creates_run_and_artifacts(api_client, monkeypa
     assert manifest["raw_artifact_path"].endswith("/artifacts/scenario/requests.jsonl")
     assert "normalized/route_metrics.json" in manifest["normalized_files"]
 
+    requests_path = store.run_dir(body["run_id"]) / "artifacts" / "scenario" / "requests.jsonl"
+    request_record = json.loads(requests_path.read_text(encoding="utf-8").splitlines()[0])
+    assert request_record["path"] == "/v1/search?q=test"
+    assert request_record["route"] == "/search"
+
     route_metrics = store.read_json(body["run_id"], "normalized/route_metrics.json")
     assert route_metrics[0]["request_count"] == 4
+    assert route_metrics[0]["route"] == "/search"
     assert route_metrics[0]["p95_ms"] > route_metrics[0]["p50_ms"]
 
 
-def test_profiles_ingest_preserves_manifest_and_raw_artifact_shape(api_client, tmp_path):
+def test_profiles_ingest_applies_route_context_and_preserves_manifest_shape(api_client, tmp_path):
     client, store = api_client
     source = tmp_path / "input" / "profile.speedscope.json"
     source.parent.mkdir(parents=True, exist_ok=True)
@@ -657,7 +663,13 @@ def test_profiles_ingest_preserves_manifest_and_raw_artifact_shape(api_client, t
 
     response = client.post(
         "/profiles/ingest",
-        json={"profiler": "py-spy", "artifact_path": str(source), "run_id": "ingested"},
+        json={
+            "profiler": "py-spy",
+            "artifact_path": str(source),
+            "run_id": "ingested",
+            "route": "/v1/search",
+            "method": "GET",
+        },
     )
 
     assert response.status_code == 200
@@ -671,6 +683,174 @@ def test_profiles_ingest_preserves_manifest_and_raw_artifact_shape(api_client, t
     assert manifest["source_artifact_path"] == str(source.resolve())
     assert "normalized/route_metrics.json" in manifest["normalized_files"]
     assert manifest["artifacts"][0]["path"] == body["artifact_path"]
+
+    route_metrics = store.read_normalized_list("ingested", "route_metrics.json")
+    assert len(route_metrics) == 1
+    assert route_metrics[0]["route"] == "/v1/search"
+    assert route_metrics[0]["method"] == "GET"
+    assert route_metrics[0]["request_count"] == 1
+
+
+def test_profiles_ingest_wires_memray_stats_export_request_and_response(api_client, tmp_path, monkeypatch):
+    client, _store = api_client
+    source = tmp_path / "input" / "memray.stats.json"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text(
+        json.dumps(
+            {
+                "metadata": {"peak_memory": 104857600},
+                "largest_allocations_by_size": [
+                    {
+                        "size": 52428800,
+                        "count": 3,
+                        "stack": [
+                            {"function": "root", "filename": "app/main.py", "lineno": 1},
+                            {"function": "allocate", "filename": "app/service.py", "lineno": 55},
+                        ],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    captured: dict[str, object] = {}
+
+    class FakeIngestService:
+        def ingest(
+            self,
+            *,
+            profiler: str,
+            artifact_path: str,
+            run_id: str | None = None,
+            label: str | None = None,
+            scenario: str | None = None,
+            target: str | None = None,
+            route: str | None = None,
+            method: str | None = None,
+            additional_artifacts=None,
+        ) -> dict[str, object]:
+            captured.update(
+                {
+                    "profiler": profiler,
+                    "artifact_path": artifact_path,
+                    "run_id": run_id,
+                    "label": label,
+                    "scenario": scenario,
+                    "target": target,
+                    "route": route,
+                    "method": method,
+                    "additional_artifacts": additional_artifacts,
+                }
+            )
+            return {
+                "run_id": run_id,
+                "status": "created",
+                "profiler": profiler,
+                "artifact_path": artifact_path,
+                "symbol_count": 1,
+                "line_metric_count": 0,
+                "sample_count": 1,
+                "issue_count": 0,
+            }
+
+    monkeypatch.setattr(profiles_router, "ingest_service", FakeIngestService())
+
+    response = client.post(
+        "/profiles/ingest",
+        json={
+            "profiler": "memray",
+            "artifact_path": str(source),
+            "run_id": "memray_stats_export",
+            "label": "memray stats export",
+            "scenario": "memray_run",
+            "target": "python -m app",
+            "route": "/v1/search",
+            "method": "GET",
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body == {
+        "run_id": "memray_stats_export",
+        "status": "created",
+        "profiler": "memray",
+        "artifact_path": str(source),
+        "symbol_count": 1,
+        "line_metric_count": 0,
+        "sample_count": 1,
+        "issue_count": 0,
+    }
+    assert captured == {
+        "profiler": "memray",
+        "artifact_path": str(source),
+        "run_id": "memray_stats_export",
+        "label": "memray stats export",
+        "scenario": "memray_run",
+        "target": "python -m app",
+        "route": "/v1/search",
+        "method": "GET",
+        "additional_artifacts": None,
+    }
+
+
+def test_profiles_attach_preserves_route_context_through_planned_session_and_ingest(api_client, tmp_path):
+    client, store = api_client
+
+    attach_response = client.post(
+        "/profiles/attach",
+        json={
+            "profiler": "py-spy",
+            "pid": 12345,
+            "run_id": "pyspy_live_001",
+            "route": "/v1/search",
+            "method": "POST",
+            "execute": False,
+        },
+    )
+    assert attach_response.status_code == 200
+    body = attach_response.json()
+    assert body["status"] == "planned"
+    assert body["route"] == "/v1/search"
+    assert body["method"] == "POST"
+
+    session_path = store.read_json("pyspy_live_001", f"sessions/{body['session_id']}.json")
+    assert session_path["route"] == "/v1/search"
+    assert session_path["method"] == "POST"
+
+    write_json(
+        Path(body["artifact_path"]),
+        {
+            "shared": {
+                "frames": [
+                    {"name": "root", "file": "app.py", "line": 1},
+                    {"name": "hot", "file": "app.py", "line": 2},
+                ]
+            },
+            "profiles": [{"samples": [[0, 1]], "weights": [1]}],
+        },
+    )
+
+    class FakeProcess:
+        returncode = 0
+
+        def communicate(self):
+            return "", ""
+
+    profiles_router.session_manager.sessions[body["session_id"]].process = FakeProcess()
+    profiles_router.session_manager._wait_and_ingest(session_id=body["session_id"], label=None, scenario=None)
+
+    route_metrics = store.read_normalized_list("pyspy_live_001", "route_metrics.json")
+    assert len(route_metrics) == 1
+    assert route_metrics[0]["route"] == "/v1/search"
+    assert route_metrics[0]["method"] == "POST"
+    assert route_metrics[0]["request_count"] == 1
+
+    completed_session = store.read_json("pyspy_live_001", f"sessions/{body['session_id']}.json")
+    assert completed_session["status"] == "completed"
+    assert completed_session["route"] == "/v1/search"
+    assert completed_session["method"] == "POST"
 
 
 def test_profiles_adapters_list_and_austin_attach_contract(api_client):
@@ -693,6 +873,113 @@ def test_profiles_adapters_list_and_austin_attach_contract(api_client):
     assert body["command"][0] == "austin"
     assert body["artifact_path"].endswith("/runs/austin_live_001/artifacts/austin/profile.mojo")
     assert store.read_json("austin_live_001", f"sessions/{body['session_id']}.json")["profiler"] == "austin"
+
+
+def test_profiles_memray_run_contract_forwards_workflow_args(api_client, tmp_path, monkeypatch):
+    client, store = api_client
+    project_root = tmp_path / "project"
+    cwd = project_root / "tests"
+    captured: dict[str, object] = {}
+
+    def fake_run_memray_once(**kwargs):
+        captured.update(kwargs)
+        return {
+            "run_id": "memray_live_001",
+            "status": "created",
+            "profiler": "memray",
+            "artifact_path": str(project_root / "runs" / "memray_live_001" / "artifacts" / "memray" / "memray.stats.json"),
+            "capture_path": str(project_root / "runs" / "memray_live_001" / "artifacts" / "memray" / "memray.bin"),
+            "flamegraph_path": str(project_root / "runs" / "memray_live_001" / "artifacts" / "memray" / "flamegraph.html"),
+            "manifest_path": str(project_root / "runs" / "memray_live_001" / "artifacts" / "manifest.json"),
+            "returncode": 0,
+            "stdout": "memray ok",
+            "stderr": "",
+        }
+
+    monkeypatch.setattr(profiles_router, "run_memray_once", fake_run_memray_once)
+
+    response = client.post(
+        "/profiles/memray/run",
+        json={
+            "command": "python -m pytest -q tests/test_suite.py",
+            "project_root": str(project_root),
+            "cwd": str(cwd),
+            "run_id": "memray_live_001",
+            "label": "memray live run",
+            "scenario": "memray_smoke",
+            "target": "pytest -q tests/test_suite.py",
+            "generate_flamegraph": False,
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "created"
+    assert body["profiler"] == "memray"
+    assert body["artifact_path"].endswith("/artifacts/memray/memray.stats.json")
+    assert body["capture_path"].endswith("/artifacts/memray/memray.bin")
+    assert body["flamegraph_path"].endswith("/artifacts/memray/flamegraph.html")
+    assert body["manifest_path"].endswith("/artifacts/manifest.json")
+    assert body["stdout"] == "memray ok"
+    assert body["stderr"] == ""
+    assert captured["store"] is store
+    assert captured["command"] == "python -m pytest -q tests/test_suite.py"
+    assert captured["project_root"] == project_root
+    assert captured["cwd"] == cwd
+    assert captured["run_id"] == "memray_live_001"
+    assert captured["label"] == "memray live run"
+    assert captured["scenario"] == "memray_smoke"
+    assert captured["target"] == "pytest -q tests/test_suite.py"
+    assert captured["generate_flamegraph"] is False
+
+
+def test_profiles_memray_run_defaults_project_root_to_dot_when_omitted(api_client, tmp_path, monkeypatch):
+    client, store = api_client
+    cwd = tmp_path / "project" / "tests"
+    captured: dict[str, object] = {}
+
+    def fake_run_memray_once(**kwargs):
+        captured.update(kwargs)
+        return {
+            "run_id": "memray_default_root",
+            "status": "created",
+            "profiler": "memray",
+            "artifact_path": str(tmp_path / "runs" / "memray_default_root" / "artifacts" / "memray" / "memray.stats.json"),
+            "capture_path": str(tmp_path / "runs" / "memray_default_root" / "artifacts" / "memray" / "memray.bin"),
+            "stats_path": str(tmp_path / "runs" / "memray_default_root" / "artifacts" / "memray" / "memray.stats.json"),
+            "flamegraph_path": None,
+            "manifest_path": str(tmp_path / "runs" / "memray_default_root" / "artifacts" / "manifest.json"),
+            "command": ["memray", "run"],
+            "stats_command": ["memray", "stats"],
+            "flamegraph_command": None,
+            "returncode": 0,
+            "stats_returncode": 0,
+            "flamegraph_returncode": None,
+            "stdout": "",
+            "stderr": "",
+            "symbol_count": 0,
+            "line_metric_count": 0,
+            "sample_count": 0,
+            "issue_count": 0,
+        }
+
+    monkeypatch.setattr(profiles_router, "run_memray_once", fake_run_memray_once)
+
+    response = client.post(
+        "/profiles/memray/run",
+        json={
+            "command": "python -m pytest -q",
+            "cwd": str(cwd),
+            "run_id": "memray_default_root",
+            "generate_flamegraph": False,
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["run_id"] == "memray_default_root"
+    assert captured["store"] is store
+    assert captured["project_root"] == Path(".")
+    assert captured["cwd"] == cwd
 
 
 def test_issue_annotation_crud_pin_toggle_and_markdown_export(api_client):

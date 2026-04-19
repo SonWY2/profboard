@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from backend.app.utils.route_labels import normalize_route_label
 
 
 class RunMeta(BaseModel):
@@ -61,6 +63,9 @@ class LineMetric(BaseModel):
     file_path: str
     line_no: int
     cpu_pct: float = 0.0
+    python_cpu_pct: float = 0.0
+    native_cpu_pct: float = 0.0
+    copy_mb_per_s: float = 0.0
     wall_ms: float = 0.0
     alloc_mb: float = 0.0
     leak_score: float = 0.0
@@ -72,6 +77,7 @@ class ProfileSample(BaseModel):
     value: float
     unit: str = "samples"
     route: str | None = None
+    method: str | None = None
 
 
 class Issue(BaseModel):
@@ -274,6 +280,8 @@ class ProfileIngestRequest(BaseModel):
     label: str | None = None
     scenario: str | None = None
     target: str | None = None
+    route: str | None = None
+    method: str | None = None
 
 
 class CIImportRequest(BaseModel):
@@ -343,9 +351,15 @@ class ScenarioRequestStep(BaseModel):
 
     method: Literal["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] = "GET"
     path: str
+    route: str | None = None
     headers: dict[str, str] = Field(default_factory=dict)
     json_body: Any | None = Field(default=None, alias="json")
     body: str | None = None
+
+    @field_validator("route", mode="before")
+    @classmethod
+    def _normalize_route(cls, value: Any) -> Any:
+        return normalize_route_label(value)
 
 
 class ScenarioRunRequest(BaseModel):
@@ -366,6 +380,8 @@ class LiveAttachRequest(BaseModel):
     run_id: str | None = None
     label: str | None = None
     scenario: str | None = None
+    route: str | None = None
+    method: str | None = None
     duration_seconds: int = Field(default=30, ge=1, le=3600)
     execute: bool = True
 
@@ -378,10 +394,61 @@ class LiveAttachSession(BaseModel):
     status: Literal["planned", "running", "completed", "failed", "stopped"]
     command: list[str]
     artifact_path: str
+    route: str | None = None
+    method: str | None = None
     started_at: str | None = None
     stopped_at: str | None = None
     returncode: int | None = None
     error: str | None = None
+
+
+class MemrayRunRequest(BaseModel):
+    model_config = {"populate_by_name": True}
+
+    command: str | list[str]
+    project_root: str | None = None
+    cwd: str | None = None
+    run_id: str | None = None
+    label: str | None = None
+    scenario: str | None = None
+    target: str | None = None
+    route: str | None = None
+    method: str | None = None
+    generate_flamegraph: bool = True
+    flamegraph: bool | None = None
+    native: bool = False
+    follow_fork: bool = False
+    trace_python_allocators: bool = False
+
+    @model_validator(mode="before")
+    @classmethod
+    def _accept_flamegraph_alias(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "generate_flamegraph" not in data and "flamegraph" in data:
+            return {**data, "generate_flamegraph": data["flamegraph"]}
+        return data
+
+
+class MemrayRunResponse(BaseModel):
+    run_id: str
+    status: Literal["created", "failed"] = "created"
+    profiler: Literal["memray"] = "memray"
+    artifact_path: str
+    capture_path: str
+    stats_path: str | None = None
+    flamegraph_path: str | None = None
+    manifest_path: str
+    command: list[str] = Field(default_factory=list)
+    stats_command: list[str] = Field(default_factory=list)
+    flamegraph_command: list[str] | None = None
+    symbol_count: int = 0
+    line_metric_count: int = 0
+    sample_count: int = 0
+    issue_count: int = 0
+    returncode: int = 0
+    stats_returncode: int = 0
+    flamegraph_returncode: int | None = None
+    stdout: str = ""
+    stderr: str = ""
 
 
 class WatchStartRequest(BaseModel):

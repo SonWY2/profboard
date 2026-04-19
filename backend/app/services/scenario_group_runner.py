@@ -30,6 +30,7 @@ from backend.app.services.profile_group_aggregation import (
     select_outliers_from_scores,
     select_representative_run_from_symbols,
 )
+from backend.app.services.memray_profile_runner import run_memray_once
 from backend.app.services.pytest_profile_runner import run_pytest_profile_once
 from backend.app.services.route_metrics import summarize_route_metrics
 from backend.app.services.scenario_runner import _build_regression_issues, execute_http_request, run_scenario
@@ -79,6 +80,7 @@ def run_scenario_group(
     child_route_metrics: list[list[dict[str, Any]]] = []
     child_symbol_metrics: list[list[dict[str, Any]]] = []
     child_profile_samples: list[dict[str, Any]] = []
+    child_profile_sample_groups: list[list[dict[str, Any]]] = []
     child_issues: list[dict[str, Any]] = []
     child_run_statuses: list[str] = []
 
@@ -120,19 +122,88 @@ def run_scenario_group(
                 child_run_statuses.append("success")
                 child_summaries.append(_read_summary(store, child_run_id))
                 child_route_metrics.append(_read_route_metrics(store, child_run_id))
-                child_profile_samples.extend(_read_profile_samples(store, child_run_id))
+                profile_samples = _read_profile_samples(store, child_run_id)
+                child_profile_sample_groups.append(profile_samples)
+                child_profile_samples.extend(profile_samples)
                 child_issues.extend(_read_issues(store, child_run_id, run_id_override=aggregate_run_id))
     else:
         profiler_name = spec.profiler.name if spec.profiler is not None else "py-spy"
         profiler_format = spec.profiler.output_format if spec.profiler is not None else "speedscope"
+        profiler_key = _resolved_profiler_name(profiler_name)
         command_cwd = Path(spec.command.cwd or project_root) if spec.command is not None else project_root
+        memray_enabled = profiler_key == "memray"
 
         for warmup_index in range(spec.run.warmup):
             _run_setup_commands(spec, project_root=project_root, env=env, before_group=False)
-            with tempfile.TemporaryDirectory(prefix="profboard-pytest-profile-") as temp_dir:
-                run_pytest_profile_once(
+            if memray_enabled:
+                with tempfile.TemporaryDirectory(prefix="profboard-memray-profile-") as temp_dir:
+                    temp_store = RunStore(runs_dir=Path(temp_dir) / "runs")
+                    try:
+                        run_memray_once(
+                            store=temp_store,
+                            run_id=f"{group_id}_warmup_{warmup_index + 1:03d}",
+                            command=spec.command.run,
+                            project_root=project_root,
+                            cwd=command_cwd,
+                            env=env,
+                            label=f"{spec.id} warmup {warmup_index + 1}",
+                            scenario=spec.id,
+                            target=target,
+                            generate_flamegraph=False,
+                        )
+                    except Exception:
+                        pass
+            else:
+                with tempfile.TemporaryDirectory(prefix="profboard-pytest-profile-") as temp_dir:
+                    run_pytest_profile_once(
+                        store=store,
+                        run_id=f"{group_id}_warmup_{warmup_index + 1:03d}",
+                        profiler_name=profiler_name,
+                        output_format=profiler_format,
+                        command=spec.command.run,
+                        project_root=project_root,
+                        cwd=command_cwd,
+                        env=env,
+                        scenario=spec.id,
+                        target=target,
+                        label=f"{spec.id} warmup {warmup_index + 1}",
+                        output_dir=Path(temp_dir),
+                        ingest=False,
+                    )
+
+        for child_index in range(spec.run.repeats):
+            _run_setup_commands(spec, project_root=project_root, env=env, before_group=False)
+            child_run_id = f"{group_id}_{child_index + 1:03d}"
+            if memray_enabled:
+                try:
+                    result = run_memray_once(
+                        store=store,
+                        run_id=child_run_id,
+                        command=spec.command.run,
+                        project_root=project_root,
+                        cwd=command_cwd,
+                        env=env,
+                        scenario=spec.id,
+                        target=target,
+                        label=f"{spec.id} run {child_index + 1}",
+                    )
+                except Exception as exc:
+                    result = _write_failed_memray_child_run(
+                        store,
+                        run_id=child_run_id,
+                        label=f"{spec.id} run {child_index + 1}",
+                        scenario=spec.id,
+                        target=target,
+                        scenario_path=str(resolved_path),
+                        project_root=project_root,
+                        cwd=command_cwd,
+                        command=spec.command.run,
+                        error=exc,
+                    )
+            else:
+                result = run_pytest_profile_once(
                     store=store,
-                    run_id=f"{group_id}_warmup_{warmup_index + 1:03d}",
+                    run_id=child_run_id,
                     profiler_name=profiler_name,
                     output_format=profiler_format,
                     command=spec.command.run,
@@ -141,27 +212,8 @@ def run_scenario_group(
                     env=env,
                     scenario=spec.id,
                     target=target,
-                    label=f"{spec.id} warmup {warmup_index + 1}",
-                    output_dir=Path(temp_dir),
-                    ingest=False,
+                    label=f"{spec.id} run {child_index + 1}",
                 )
-
-        for child_index in range(spec.run.repeats):
-            _run_setup_commands(spec, project_root=project_root, env=env, before_group=False)
-            child_run_id = f"{group_id}_{child_index + 1:03d}"
-            result = run_pytest_profile_once(
-                store=store,
-                run_id=child_run_id,
-                profiler_name=profiler_name,
-                output_format=profiler_format,
-                command=spec.command.run,
-                project_root=project_root,
-                cwd=command_cwd,
-                env=env,
-                scenario=spec.id,
-                target=target,
-                label=f"{spec.id} run {child_index + 1}",
-            )
             child_run_status = "success" if result.get("status") == "created" else "failed"
             _rewrite_child_meta(
                 store,
@@ -171,7 +223,9 @@ def run_scenario_group(
                 target=target,
                 scenario_path=str(resolved_path),
                 run_status=child_run_status,
-                extra_tools_used=["scenario_group_runner", "pytest_profile_runner"],
+                extra_tools_used=[
+                    "memray_profile_runner" if memray_enabled else "pytest_profile_runner",
+                ],
             )
 
             child_run_ids.append(child_run_id)
@@ -179,7 +233,9 @@ def run_scenario_group(
             child_summaries.append(_read_summary(store, child_run_id))
             child_route_metrics.append(_read_route_metrics(store, child_run_id))
             child_symbol_metrics.append(_read_symbol_metrics(store, child_run_id))
-            child_profile_samples.extend(_read_profile_samples(store, child_run_id))
+            profile_samples = _read_profile_samples(store, child_run_id)
+            child_profile_sample_groups.append(profile_samples)
+            child_profile_samples.extend(profile_samples)
             child_issues.extend(_read_issues(store, child_run_id, run_id_override=aggregate_run_id))
 
     aggregate_route_metrics: list[dict[str, Any]] = []
@@ -229,21 +285,30 @@ def run_scenario_group(
             "total_issues": len(aggregate_issues),
         }
     else:
+        successful_child_indexes = [index for index, status in enumerate(child_run_statuses) if status == "success"]
+        successful_child_run_ids = [child_run_ids[index] for index in successful_child_indexes]
+        successful_child_summaries = [child_summaries[index] for index in successful_child_indexes]
+        successful_child_symbol_metrics = [child_symbol_metrics[index] for index in successful_child_indexes]
+        successful_child_profile_samples = [
+            sample
+            for index in successful_child_indexes
+            for sample in child_profile_sample_groups[index]
+        ]
         aggregate_symbol_metrics_list = aggregate_symbol_metrics(
-            child_symbol_metrics,
+            successful_child_symbol_metrics,
             strategy=spec.aggregate.strategy,
         )
         target_summary = {
             "cpu_total_pct": _aggregate_float_values(
-                [float(summary.get("cpu_total_pct", 0.0)) for summary in child_summaries],
+                [float(summary.get("cpu_total_pct", 0.0)) for summary in successful_child_summaries],
                 spec.aggregate.strategy,
             ),
             "peak_alloc_mb": _aggregate_float_values(
-                [float(summary.get("peak_alloc_mb", 0.0)) for summary in child_summaries],
+                [float(summary.get("peak_alloc_mb", 0.0)) for summary in successful_child_summaries],
                 spec.aggregate.strategy,
             ),
             "p95_ms": _aggregate_float_values(
-                [float(summary.get("p95_ms", 0.0)) for summary in child_summaries],
+                [float(summary.get("p95_ms", 0.0)) for summary in successful_child_summaries],
                 spec.aggregate.strategy,
             ),
         }
@@ -264,13 +329,13 @@ def run_scenario_group(
             )
         aggregate_issues = _dedupe_issues(aggregate_issues)
         representative_run_id = select_representative_run_from_symbols(
-            child_run_ids,
-            child_symbol_metrics,
+            successful_child_run_ids,
+            successful_child_symbol_metrics,
             aggregate_symbol_metrics_list,
         )
-        child_scores = [run_score_from_symbol_metrics(metrics) for metrics in child_symbol_metrics]
+        child_scores = [run_score_from_symbol_metrics(metrics) for metrics in successful_child_symbol_metrics]
         outlier_run_ids = select_outliers_from_scores(
-            child_run_ids,
+            successful_child_run_ids,
             child_scores,
             drop_highest=spec.aggregate.drop_highest,
             drop_lowest=spec.aggregate.drop_lowest,
@@ -283,6 +348,7 @@ def run_scenario_group(
         if any(status != "success" for status in child_run_statuses):
             stability = "failed"
             aggregate_run_status = "failed"
+        child_profile_samples = successful_child_profile_samples
         summary = {
             "cpu_total_pct": target_summary["cpu_total_pct"],
             "peak_alloc_mb": target_summary["peak_alloc_mb"],
@@ -487,6 +553,132 @@ def _rewrite_child_meta(
             tools_used.append(tool)
     meta["tools_used"] = tools_used
     store.write_json(child_run_id, "meta.json", meta)
+
+
+def _write_failed_memray_child_run(
+    store: RunStore,
+    *,
+    run_id: str,
+    label: str,
+    scenario: str,
+    target: str,
+    scenario_path: str,
+    project_root: Path,
+    cwd: Path,
+    command: str,
+    error: Exception,
+) -> dict[str, Any]:
+    created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    resolved_cwd = cwd.expanduser()
+    if not resolved_cwd.is_absolute():
+        resolved_cwd = (project_root / resolved_cwd).resolve()
+    command_args = shlex.split(command)
+    memray_dir = store.run_dir(run_id) / "artifacts" / "memray"
+    capture_path = memray_dir / "memray.bin"
+    stats_path = memray_dir / "memray.stats.json"
+    flamegraph_path = memray_dir / "flamegraph.html"
+    run_command = ["memray", "run", "-o", str(capture_path), *command_args]
+    stats_command = ["memray", "stats", "--json", "-f", "-o", str(stats_path), str(capture_path)]
+    flamegraph_command = ["memray", "flamegraph", "-f", "-o", str(flamegraph_path), str(capture_path)]
+
+    store.write_run(
+        run_id,
+        meta={
+            "run_id": run_id,
+            "label": label,
+            "created_at": created_at,
+            "scenario": scenario,
+            "scenario_id": scenario,
+            "scenario_type": "pytest_profile",
+            "scenario_path": scenario_path,
+            "target": target,
+            "git_sha": None,
+            "baseline_of": None,
+            "repo_root": str(project_root),
+            "tools_used": ["memray", "memray_profile_runner"],
+            "run_status": "failed",
+        },
+        summary={"cpu_total_pct": 0.0, "peak_alloc_mb": 0.0, "p95_ms": 0.0, "total_issues": 0},
+        symbols=[],
+        edges=[],
+        symbol_metrics=[],
+        line_metrics=[],
+        route_metrics=[],
+        profile_samples=[],
+        issues=[],
+    )
+
+    artifacts = []
+    if stats_path.exists():
+        artifacts.append(_artifact_entry(stats_path, kind="raw", profiler="memray", role="stats_export"))
+    if capture_path.exists():
+        artifacts.append(_artifact_entry(capture_path, kind="raw", profiler="memray", role="capture"))
+    if flamegraph_path.exists():
+        artifacts.append(_artifact_entry(flamegraph_path, kind="derived", profiler="memray", role="flamegraph"))
+    raw_artifact_path = stats_path if stats_path.exists() else capture_path if capture_path.exists() else None
+    manifest_path = store.write_artifact_manifest(
+        run_id,
+        {
+            "manifest_version": 1,
+            "profiler": "memray",
+            "raw_artifact_path": str(raw_artifact_path) if raw_artifact_path is not None else None,
+            "source_artifact_path": str(raw_artifact_path) if raw_artifact_path is not None else None,
+            "raw_metadata": {
+                "runner": "memray_profile_runner",
+                "command": command,
+                "command_args": command_args,
+                "project_root": str(project_root),
+                "cwd": str(resolved_cwd),
+                "capture_path": str(capture_path),
+                "stats_path": str(stats_path),
+                "flamegraph_path": str(flamegraph_path),
+                "capture_command": run_command,
+                "stats_command": stats_command,
+                "flamegraph_command": flamegraph_command,
+                "failure_stage": "scenario_group_memray_child",
+                "failure_error": str(error),
+            },
+            "artifacts": artifacts,
+            "generated_at": created_at,
+            "normalized_files": store.list_existing_normalized_files(run_id),
+        },
+    )
+    return {
+        "run_id": run_id,
+        "status": "failed",
+        "profiler": "memray",
+        "artifact_path": str(raw_artifact_path or stats_path),
+        "capture_path": str(capture_path),
+        "stats_path": str(stats_path) if stats_path.exists() else None,
+        "flamegraph_path": str(flamegraph_path) if flamegraph_path.exists() else None,
+        "manifest_path": str(manifest_path),
+        "command": run_command,
+        "stats_command": stats_command,
+        "flamegraph_command": flamegraph_command,
+        "returncode": 1,
+        "stats_returncode": -1,
+        "flamegraph_returncode": None,
+        "stdout": "",
+        "stderr": str(error),
+        "symbol_count": 0,
+        "line_metric_count": 0,
+        "sample_count": 0,
+        "issue_count": 0,
+    }
+
+
+def _artifact_entry(path: Path, *, kind: str, profiler: str, role: str) -> dict[str, Any]:
+    content_type = "text/html" if path.suffix.lower() == ".html" else "application/octet-stream"
+    if path.suffix.lower() == ".json":
+        content_type = "application/json"
+    return {
+        "path": str(path),
+        "kind": kind,
+        "profiler": profiler,
+        "role": role,
+        "content_type": content_type,
+        "size_bytes": path.stat().st_size if path.exists() else None,
+    }
 
 
 def _read_summary(store: RunStore, run_id: str) -> dict[str, Any]:
@@ -984,6 +1176,16 @@ def _scenario_target(spec: ScenarioSpec, project_root: Path) -> str:
     if spec.project.name:
         return spec.project.name
     return str(project_root)
+
+
+def _resolved_profiler_name(profiler_name: str) -> str:
+    normalized = profiler_name.strip().lower().replace("_", "-")
+    aliases = {
+        "pyspy": "py-spy",
+        "py-spy": "py-spy",
+        "memray": "memray",
+    }
+    return aliases.get(normalized, normalized)
 
 
 def _group_timestamp_and_suffix() -> tuple[str, str]:

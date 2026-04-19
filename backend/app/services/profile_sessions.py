@@ -28,6 +28,8 @@ class ProfileSession:
     status: str
     command: list[str]
     artifact_path: Path
+    route: str | None = None
+    method: str | None = None
     started_at: str | None = None
     stopped_at: str | None = None
     returncode: int | None = None
@@ -43,6 +45,8 @@ class ProfileSession:
             "status": self.status,
             "command": self.command,
             "artifact_path": str(self.artifact_path),
+            "route": self.route,
+            "method": self.method,
             "started_at": self.started_at,
             "stopped_at": self.stopped_at,
             "returncode": self.returncode,
@@ -65,6 +69,8 @@ class ProfileSessionManager:
         run_id: str | None = None,
         label: str | None = None,
         scenario: str | None = None,
+        route: str | None = None,
+        method: str | None = None,
         duration_seconds: int = 30,
         execute: bool = True,
     ) -> dict[str, Any]:
@@ -83,6 +89,8 @@ class ProfileSessionManager:
             status="planned",
             command=plan.command,
             artifact_path=plan.output_path,
+            route=route,
+            method=method,
         )
 
         with self._lock:
@@ -163,6 +171,7 @@ class ProfileSessionManager:
             if session.profiler == "austin":
                 temp_dir = tempfile.TemporaryDirectory(prefix="profboard-austin-")
                 artifact_path, austin_capture_path = self._convert_austin_artifact(session, Path(temp_dir.name))
+                artifact_path = self._preserve_austin_converted_artifact(session.run_id, artifact_path)
             self.ingest_service.ingest(
                 profiler=session.profiler,
                 artifact_path=artifact_path,
@@ -170,6 +179,8 @@ class ProfileSessionManager:
                 label=label or session.run_id,
                 scenario=scenario or f"{session.profiler}_live_attach",
                 target=f"pid:{session.pid}",
+                route=session.route,
+                method=session.method,
             )
             if austin_capture_path is not None:
                 self._record_austin_capture(session.run_id, austin_capture_path, artifact_path)
@@ -204,14 +215,16 @@ class ProfileSessionManager:
         except Exception:
             raise
 
+    def _preserve_austin_converted_artifact(self, run_id: str, converted_path: Path) -> Path:
+        target = self.store.run_dir(run_id) / "artifacts" / "austin" / "profile.speedscope.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if converted_path.resolve() != target.resolve():
+            shutil.copy2(converted_path, target)
+        return target
+
     def _record_austin_capture(self, run_id: str, raw_capture_path: Path, converted_path: Path) -> None:
         manifest = self.store.read_artifact_manifest(run_id)
         artifacts = [
-            item
-            for item in manifest.get("artifacts", [])
-            if not isinstance(item, dict) or item.get("path") != str(raw_capture_path)
-        ]
-        artifacts.append(
             {
                 "path": str(raw_capture_path),
                 "kind": "raw",
@@ -220,7 +233,16 @@ class ProfileSessionManager:
                 "content_type": "application/octet-stream",
                 "size_bytes": raw_capture_path.stat().st_size if raw_capture_path.exists() else None,
             }
-        )
+        ]
+        seen_paths = {str(raw_capture_path)}
+        for item in manifest.get("artifacts", []):
+            if not isinstance(item, dict):
+                continue
+            path = item.get("path")
+            if not isinstance(path, str) or path in seen_paths:
+                continue
+            artifacts.append(item)
+            seen_paths.add(path)
         raw_metadata = manifest.get("raw_metadata")
         if not isinstance(raw_metadata, dict):
             raw_metadata = {}
@@ -235,7 +257,7 @@ class ProfileSessionManager:
             {
                 **manifest,
                 "raw_artifact_path": str(raw_capture_path),
-                "source_artifact_path": str(raw_capture_path),
+                "source_artifact_path": str(converted_path),
                 "raw_metadata": raw_metadata,
                 "artifacts": artifacts,
                 "normalized_files": self.store.list_existing_normalized_files(run_id),
