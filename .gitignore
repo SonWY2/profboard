@@ -1,0 +1,37 @@
+# Python caches and virtual environments
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local agent workspace metadata
+.claude/
+
+# Generated run session state and ad hoc probe runs
+runs/.sessions/
+runs/live_probe_*/
+
+# Keep only project-specific skill packages
+skills/*
+!skills/harness/
+!skills/harness/**
+!skills/profboard-adapters/
+!skills/profboard-adapters/**
+!skills/profboard-architect/
+!skills/profboard-architect/**
+!skills/profboard-backend/
+!skills/profboard-backend/**
+!skills/profboard-dashboard/
+!skills/profboard-dashboard/**
+!skills/profboard-orchestrator/
+!skills/profboard-orchestrator/**
+!skills/profboard-qa/
+!skills/profboard-qa/**
+!skills/profboard-target-onboarding/
+!skills/profboard-target-onboarding/**
+
+# Editor cruft
+.DS_Store
+Thumbs.db
+*.swp

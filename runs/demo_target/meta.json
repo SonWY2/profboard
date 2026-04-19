@@ -1,0 +1,15 @@
+{
+  "run_id": "demo_target",
+  "label": "demo_target",
+  "created_at": "2026-04-18T10:30:00",
+  "scenario": "search_smoke",
+  "target": "uvicorn examples.fastapi_app.app.main:app",
+  "git_sha": "def5678",
+  "baseline_of": null,
+  "tools_used": [
+    "mock_pyspy",
+    "mock_pyinstrument",
+    "mock_scalene",
+    "mock_memray"
+  ]
+}

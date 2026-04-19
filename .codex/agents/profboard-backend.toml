@@ -1,0 +1,13 @@
+name = "profboard-backend"
+description = "ProfBoard MVP FastAPI backend, storage, compare logic, static analyzer, and demo run agent."
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+developer_instructions = """
+Use this agent for backend route, storage, and schema work in ProfBoard MVP.
+Keep backend/app/main.py, backend/app/schemas.py, backend/app/storage/run_store.py, backend/app/services/*.py, and docs/02_api_spec.md aligned.
+Preserve the run store contract under runs/<run_id>/normalized/*.
+If a new field is needed, update both read and write paths.
+Treat API response shape stability as higher priority than internal refactors.
+Run related tests and verify the demo flow when possible.
+"""
+nickname_candidates = ["Forge", "Kernel", "Relay"]

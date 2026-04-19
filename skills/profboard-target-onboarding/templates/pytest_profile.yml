@@ -1,0 +1,33 @@
+version: 1
+id: pytest_profile
+type: pytest_profile
+
+project:
+  name: sample-service
+  root: /abs/path/to/project
+
+command:
+  run: /abs/path/to/project/.venv/bin/python -m pytest tests/core -q
+  cwd: /abs/path/to/project
+
+profiler:
+  name: py-spy
+  output_format: speedscope
+
+run:
+  repeats: 5
+  warmup: 1
+  timeout_seconds: 300
+
+setup:
+  env:
+    APP_ENV: test
+    DATABASE_URL: env:DATABASE_URL
+  before_group:
+    - /abs/path/to/project/.venv/bin/python scripts/reset_test_db.py
+
+aggregate:
+  strategy: median
+
+baseline:
+  select: latest_successful_same_scenario

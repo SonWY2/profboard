@@ -1,0 +1,77 @@
+[
+  {
+    "src_symbol_id": "mod::app/cache.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/main.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/main.py",
+    "dst_symbol_id": "ext::fastapi",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/main.py",
+    "dst_symbol_id": "ext::pydantic",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/main.py",
+    "dst_symbol_id": "ext::services",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "ext::math",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "ext::random",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "ext::cache",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::app/cache.py",
+    "dst_symbol_id": "sym::app/cache.py::append_embedding_cache",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::app/main.py",
+    "dst_symbol_id": "sym::app/main.py::search_endpoint",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "sym::app/services.py::build_embedding_batch",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "sym::app/services.py::score_candidate",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "sym::app/services.py::rerank_candidates",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::app/services.py",
+    "dst_symbol_id": "sym::app/services.py::search",
+    "edge_kind": "contains"
+  }
+]

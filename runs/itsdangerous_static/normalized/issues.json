@@ -1,0 +1,27 @@
+[
+  {
+    "run_id": "itsdangerous_static",
+    "issue_kind": "complexity_hotspot",
+    "target_type": "function",
+    "target_ref": "src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "score": 95.0,
+    "severity": "critical",
+    "summary": "복잡도가 높은 함수입니다. complexity=14",
+    "evidence": {
+      "complexity": 14,
+      "call_count": 18
+    }
+  },
+  {
+    "run_id": "itsdangerous_static",
+    "issue_kind": "large_function",
+    "target_type": "function",
+    "target_ref": "src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "score": 90.0,
+    "severity": "critical",
+    "summary": "함수 길이가 큽니다. span=87 lines",
+    "evidence": {
+      "line_span": 87
+    }
+  }
+]

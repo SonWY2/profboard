@@ -1,0 +1,15 @@
+{
+  "run_id": "itsdangerous_static",
+  "base_run_id": "demo_base",
+  "repo_root": null,
+  "base_sha": "abc1234",
+  "head_sha": null,
+  "computed": false,
+  "reason": "matched PROFBOARD_DEFAULT_BASELINE; repo_root not configured",
+  "changed_files": [],
+  "changed_file_paths": [],
+  "changed_symbol_ids": [],
+  "changed_symbol_qualnames": [],
+  "changed_file_count": 0,
+  "changed_symbol_count": 0
+}

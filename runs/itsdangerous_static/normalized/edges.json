@@ -1,0 +1,1212 @@
+[
+  {
+    "src_symbol_id": "mod::docs/conf.py",
+    "dst_symbol_id": "ext::pallets_sphinx_themes",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::docs/conf.py",
+    "dst_symbol_id": "ext::pallets_sphinx_themes",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::timed",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::timed",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::url_safe",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/__init__.py",
+    "dst_symbol_id": "ext::url_safe",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/_json.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/_json.py",
+    "dst_symbol_id": "ext::json",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/_json.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "ext::base64",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "ext::string",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "ext::struct",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "ext::datetime",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::collections.abc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::json",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "ext::typing_extensions",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::collections.abc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::hashlib",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::hmac",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::collections.abc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::time",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::datetime",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::datetime",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "ext::signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::__future__",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::zlib",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::_json",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "ext::timed",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::pytest",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::itsdangerous.encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::itsdangerous.encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::itsdangerous.encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::itsdangerous.encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::itsdangerous.encoding",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "ext::itsdangerous.exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::hashlib",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::pickle",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::functools",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::io",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::io",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::typing",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::pytest",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::itsdangerous.exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::itsdangerous.exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::itsdangerous.serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::hashlib",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::functools",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::pytest",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::itsdangerous.exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::datetime",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::datetime",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::datetime",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::functools",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::pytest",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::freezegun",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::itsdangerous.exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::itsdangerous.exc",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::itsdangerous.signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::itsdangerous.timed",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::itsdangerous.timed",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::test_itsdangerous.test_serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "ext::test_itsdangerous.test_signer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "ext::functools",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "ext::pytest",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "ext::itsdangerous.url_safe",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "ext::itsdangerous.url_safe",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "ext::test_itsdangerous.test_serializer",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "ext::test_itsdangerous.test_timed",
+    "edge_kind": "import"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/_json.py",
+    "dst_symbol_id": "sym::src/itsdangerous/_json.py::_CompactJSON.loads",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/_json.py",
+    "dst_symbol_id": "sym::src/itsdangerous/_json.py::_CompactJSON.dumps",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "sym::src/itsdangerous/encoding.py::want_bytes",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "sym::src/itsdangerous/encoding.py::base64_encode",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "sym::src/itsdangerous/encoding.py::base64_decode",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "sym::src/itsdangerous/encoding.py::int_to_bytes",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/encoding.py",
+    "dst_symbol_id": "sym::src/itsdangerous/encoding.py::bytes_to_int",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "sym::src/itsdangerous/exc.py::BadData.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "sym::src/itsdangerous/exc.py::BadData.__str__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "sym::src/itsdangerous/exc.py::BadSignature.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "sym::src/itsdangerous/exc.py::BadTimeSignature.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "sym::src/itsdangerous/exc.py::BadHeader.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/exc.py",
+    "dst_symbol_id": "sym::src/itsdangerous/exc.py::BadPayload.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::_PDataSerializer.loads",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::_PDataSerializer.dumps",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::is_text_serializer",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.secret_key",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load_payload",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dump_payload",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.make_signer",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dumps",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dump",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.loads",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.loads_unsafe",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer._loads_unsafe_impl",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/serializer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load_unsafe",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::SigningAlgorithm.get_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::SigningAlgorithm.verify_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::NoneAlgorithm.get_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::_lazy_sha1",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::HMACAlgorithm.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::HMACAlgorithm.get_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::_make_keys_list",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.__init__",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.secret_key",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.derive_key",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.get_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.sign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.verify_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.unsign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/signer.py",
+    "dst_symbol_id": "sym::src/itsdangerous/signer.py::Signer.validate",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.get_timestamp",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.timestamp_to_datetime",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.sign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.validate",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.iter_unsigners",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.loads",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/timed.py",
+    "dst_symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.loads_unsafe",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "sym::src/itsdangerous/url_safe.py::URLSafeSerializerMixin.load_payload",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "dst_symbol_id": "sym::src/itsdangerous/url_safe.py::URLSafeSerializerMixin.dump_payload",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_want_bytes",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_base64",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_base64_bad",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_int_bytes",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer_factory",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.value",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_changed_value",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_signature_exception",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_payload_exception",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_loads_unsafe",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.BadUnsign.unsign",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_file",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_alt_salt",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_cls",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_kwargs",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer_kwargs",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_fallback_signers",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_iter_unsigners",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::test_digests",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::_ReverseAlgorithm.get_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.signer_factory",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.signer",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_signer",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_no_separator",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_broken_signature",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_changed_value",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_separator",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_key_derivation",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_key_derivation",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_digest_method",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_algorithm",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_secret_keys",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_signer.py::test_abstract_algorithm",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::FreezeMixin.ts",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::FreezeMixin.freeze",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.signer_factory",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_max_age",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_return_timestamp",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_timestamp_missing",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_timestamp",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_future_timestamp",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_future_age",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_sig_error_date_signed",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.serializer_factory",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_max_age",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_return_payload",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.serializer_factory",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.value",
+    "edge_kind": "contains"
+  },
+  {
+    "src_symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "dst_symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer.serializer_factory",
+    "edge_kind": "contains"
+  }
+]

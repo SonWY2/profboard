@@ -1,0 +1,86 @@
+[
+  {
+    "run_id": "demo_target",
+    "issue_kind": "cpu_hotspot",
+    "target_type": "function",
+    "target_ref": "app/services.py::rerank_candidates",
+    "score": 91.2,
+    "severity": "critical",
+    "summary": "app/services.py::rerank_candidates에서 cpu_hotspot가 관찰되었습니다.",
+    "evidence": {
+      "cpu_pct": 41.2
+    }
+  },
+  {
+    "run_id": "demo_target",
+    "issue_kind": "request_regression",
+    "target_type": "route",
+    "target_ref": "/v1/search",
+    "score": 79.0,
+    "severity": "high",
+    "summary": "/v1/search에서 request_regression가 관찰되었습니다.",
+    "evidence": {
+      "p95_ms": 188.0
+    }
+  },
+  {
+    "run_id": "demo_target",
+    "issue_kind": "alloc_spike",
+    "target_type": "function",
+    "target_ref": "app/services.py::build_embedding_batch",
+    "score": 84.0,
+    "severity": "high",
+    "summary": "app/services.py::build_embedding_batch에서 alloc_spike가 관찰되었습니다.",
+    "evidence": {
+      "alloc_mb": 64.0
+    }
+  },
+  {
+    "run_id": "demo_target",
+    "issue_kind": "leak_risk",
+    "target_type": "line",
+    "target_ref": "app/cache.py:16",
+    "score": 88.0,
+    "severity": "high",
+    "summary": "app/cache.py:16에서 leak_risk가 관찰되었습니다.",
+    "evidence": {
+      "leak_score": 0.87
+    }
+  },
+  {
+    "run_id": "demo_target",
+    "issue_kind": "line_hotspot",
+    "target_type": "line",
+    "target_ref": "app/services.py:53",
+    "score": 82.0,
+    "severity": "high",
+    "summary": "app/services.py:53에서 line_hotspot가 관찰되었습니다.",
+    "evidence": {
+      "alloc_mb": 64.0
+    }
+  },
+  {
+    "run_id": "demo_target",
+    "issue_kind": "cpu_hotspot",
+    "target_type": "function",
+    "target_ref": "app/services.py::search",
+    "score": 72.0,
+    "severity": "medium",
+    "summary": "search orchestration cost increased",
+    "evidence": {
+      "cpu_pct": 18.0
+    }
+  },
+  {
+    "run_id": "demo_target",
+    "issue_kind": "alloc_spike",
+    "target_type": "function",
+    "target_ref": "app/cache.py::append_embedding_cache",
+    "score": 80.0,
+    "severity": "high",
+    "summary": "cache append path retains more memory than baseline",
+    "evidence": {
+      "alloc_mb": 58.0
+    }
+  }
+]

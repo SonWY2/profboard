@@ -1,0 +1,62 @@
+[
+  {
+    "run_id": "demo_base",
+    "issue_kind": "cpu_hotspot",
+    "target_type": "function",
+    "target_ref": "app/services.py::rerank_candidates",
+    "score": 76.0,
+    "severity": "high",
+    "summary": "app/services.py::rerank_candidates에서 cpu_hotspot가 관찰되었습니다.",
+    "evidence": {
+      "cpu_pct": 29.0
+    }
+  },
+  {
+    "run_id": "demo_base",
+    "issue_kind": "request_regression",
+    "target_type": "route",
+    "target_ref": "/v1/search",
+    "score": 64.0,
+    "severity": "medium",
+    "summary": "/v1/search에서 request_regression가 관찰되었습니다.",
+    "evidence": {
+      "p95_ms": 146.0
+    }
+  },
+  {
+    "run_id": "demo_base",
+    "issue_kind": "alloc_spike",
+    "target_type": "function",
+    "target_ref": "app/services.py::build_embedding_batch",
+    "score": 52.0,
+    "severity": "medium",
+    "summary": "app/services.py::build_embedding_batch에서 alloc_spike가 관찰되었습니다.",
+    "evidence": {
+      "alloc_mb": 28.0
+    }
+  },
+  {
+    "run_id": "demo_base",
+    "issue_kind": "leak_risk",
+    "target_type": "line",
+    "target_ref": "app/cache.py:16",
+    "score": 55.0,
+    "severity": "medium",
+    "summary": "app/cache.py:16에서 leak_risk가 관찰되었습니다.",
+    "evidence": {
+      "leak_score": 0.5
+    }
+  },
+  {
+    "run_id": "demo_base",
+    "issue_kind": "line_hotspot",
+    "target_type": "line",
+    "target_ref": "app/services.py:53",
+    "score": 58.0,
+    "severity": "medium",
+    "summary": "app/services.py:53에서 line_hotspot가 관찰되었습니다.",
+    "evidence": {
+      "alloc_mb": 8.0
+    }
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "symbol_id": "mod::app/__init__.py",
+    "name": "__init__",
+    "qualname": "app/__init__.py",
+    "file_path": "app/__init__.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::app/cache.py",
+    "name": "cache",
+    "qualname": "app/cache.py",
+    "file_path": "app/cache.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::app/main.py",
+    "name": "main",
+    "qualname": "app/main.py",
+    "file_path": "app/main.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::app/services.py",
+    "name": "services",
+    "qualname": "app/services.py",
+    "file_path": "app/services.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::app/cache.py::append_embedding_cache",
+    "name": "append_embedding_cache",
+    "qualname": "app/cache.py::append_embedding_cache",
+    "file_path": "app/cache.py",
+    "kind": "function",
+    "start_line": 6,
+    "end_line": 10,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::app/main.py::search_endpoint",
+    "name": "search_endpoint",
+    "qualname": "app/main.py::search_endpoint",
+    "file_path": "app/main.py",
+    "kind": "route",
+    "start_line": 16,
+    "end_line": 17,
+    "tags": [
+      "route"
+    ]
+  },
+  {
+    "symbol_id": "sym::app/services.py::build_embedding_batch",
+    "name": "build_embedding_batch",
+    "qualname": "app/services.py::build_embedding_batch",
+    "file_path": "app/services.py",
+    "kind": "function",
+    "start_line": 9,
+    "end_line": 16,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::app/services.py::score_candidate",
+    "name": "score_candidate",
+    "qualname": "app/services.py::score_candidate",
+    "file_path": "app/services.py",
+    "kind": "function",
+    "start_line": 19,
+    "end_line": 27,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::app/services.py::rerank_candidates",
+    "name": "rerank_candidates",
+    "qualname": "app/services.py::rerank_candidates",
+    "file_path": "app/services.py",
+    "kind": "function",
+    "start_line": 30,
+    "end_line": 62,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::app/services.py::search",
+    "name": "search",
+    "qualname": "app/services.py::search",
+    "file_path": "app/services.py",
+    "kind": "function",
+    "start_line": 65,
+    "end_line": 77,
+    "tags": []
+  }
+]

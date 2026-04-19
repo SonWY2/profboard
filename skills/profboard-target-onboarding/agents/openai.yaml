@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProfBoard Target Onboarding"
+  short_description: "Discover APIs and scaffold .profboard files"
+  default_prompt: "Use $profboard-target-onboarding to inspect this project, discover API/test entrypoints, and generate .profboard scenario files."

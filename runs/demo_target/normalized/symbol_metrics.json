@@ -1,0 +1,50 @@
+[
+  {
+    "symbol_id": "sym::app/cache.py::append_embedding_cache",
+    "cpu_pct": 5.2,
+    "wall_ms": 16.2,
+    "alloc_mb": 58.0,
+    "invocations": 200,
+    "hot_score": 8.84
+  },
+  {
+    "symbol_id": "sym::app/main.py::search_endpoint",
+    "cpu_pct": 7.0,
+    "wall_ms": 34.0,
+    "alloc_mb": 4.0,
+    "invocations": 200,
+    "hot_score": 11.68
+  },
+  {
+    "symbol_id": "sym::app/services.py::build_embedding_batch",
+    "cpu_pct": 9.4,
+    "wall_ms": 18.0,
+    "alloc_mb": 64.0,
+    "invocations": 60,
+    "hot_score": 13.04
+  },
+  {
+    "symbol_id": "sym::app/services.py::score_candidate",
+    "cpu_pct": 25.8,
+    "wall_ms": 44.0,
+    "alloc_mb": 4.5,
+    "invocations": 200,
+    "hot_score": 15.69
+  },
+  {
+    "symbol_id": "sym::app/services.py::rerank_candidates",
+    "cpu_pct": 41.2,
+    "wall_ms": 73.1,
+    "alloc_mb": 12.4,
+    "invocations": 200,
+    "hot_score": 28.06
+  },
+  {
+    "symbol_id": "sym::app/services.py::search",
+    "cpu_pct": 18.0,
+    "wall_ms": 52.0,
+    "alloc_mb": 8.0,
+    "invocations": 200,
+    "hot_score": 13.97
+  }
+]

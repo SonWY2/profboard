@@ -1,0 +1,61 @@
+[
+  {
+    "profile_kind": "cpu",
+    "stack": [
+      "request:/v1/search",
+      "search_endpoint",
+      "search",
+      "rerank_candidates",
+      "score_candidate"
+    ],
+    "value": 120,
+    "unit": "samples",
+    "route": "/v1/search"
+  },
+  {
+    "profile_kind": "cpu",
+    "stack": [
+      "request:/v1/search",
+      "search_endpoint",
+      "search",
+      "build_embedding_batch"
+    ],
+    "value": 55,
+    "unit": "samples",
+    "route": "/v1/search"
+  },
+  {
+    "profile_kind": "cpu",
+    "stack": [
+      "request:/v1/search",
+      "search_endpoint",
+      "append_embedding_cache"
+    ],
+    "value": 25,
+    "unit": "samples",
+    "route": "/v1/search"
+  },
+  {
+    "profile_kind": "wall",
+    "stack": [
+      "request:/v1/search",
+      "search_endpoint",
+      "search",
+      "rerank_candidates"
+    ],
+    "value": 41,
+    "unit": "ms",
+    "route": "/v1/search"
+  },
+  {
+    "profile_kind": "alloc",
+    "stack": [
+      "request:/v1/search",
+      "search_endpoint",
+      "build_embedding_batch"
+    ],
+    "value": 28,
+    "unit": "mb",
+    "route": "/v1/search"
+  }
+]

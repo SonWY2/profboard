@@ -1,0 +1,49 @@
+version: 1
+id: api_smoke
+type: http_replay
+
+project:
+  name: sample-service
+  root: /abs/path/to/project
+
+http:
+  base_url: http://127.0.0.1:8000
+
+server:
+  mode: managed
+  command: /abs/path/to/project/.venv/bin/uvicorn app.main:app --port 8000
+  cwd: /abs/path/to/project
+  healthcheck:
+    method: GET
+    path: /health
+  ready_timeout_seconds: 30
+
+run:
+  repeats: 5
+  warmup: 1
+  timeout_seconds: 10
+
+setup:
+  env:
+    APP_ENV: test
+    DATABASE_URL: env:DATABASE_URL
+  before_group:
+    - /abs/path/to/project/.venv/bin/python scripts/reset_test_db.py
+    - /abs/path/to/project/.venv/bin/python scripts/seed_test_data.py
+
+aggregate:
+  strategy: median
+  drop_highest: 1
+  drop_lowest: 1
+  noisy_threshold_cv: 0.25
+
+baseline:
+  select: latest_successful_same_scenario
+
+requests:
+  - name: health
+    method: GET
+    path: /health
+  - name: search
+    method: GET
+    path: /v1/search?q=test

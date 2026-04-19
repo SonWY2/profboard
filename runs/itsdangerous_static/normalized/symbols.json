@@ -1,0 +1,1302 @@
+[
+  {
+    "symbol_id": "mod::docs/conf.py",
+    "name": "conf",
+    "qualname": "docs/conf.py",
+    "file_path": "docs/conf.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/__init__.py",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/__init__.py",
+    "file_path": "src/itsdangerous/__init__.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/_json.py",
+    "name": "_json",
+    "qualname": "src/itsdangerous/_json.py",
+    "file_path": "src/itsdangerous/_json.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/encoding.py",
+    "name": "encoding",
+    "qualname": "src/itsdangerous/encoding.py",
+    "file_path": "src/itsdangerous/encoding.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/exc.py",
+    "name": "exc",
+    "qualname": "src/itsdangerous/exc.py",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/serializer.py",
+    "name": "serializer",
+    "qualname": "src/itsdangerous/serializer.py",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/signer.py",
+    "name": "signer",
+    "qualname": "src/itsdangerous/signer.py",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/timed.py",
+    "name": "timed",
+    "qualname": "src/itsdangerous/timed.py",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::src/itsdangerous/url_safe.py",
+    "name": "url_safe",
+    "qualname": "src/itsdangerous/url_safe.py",
+    "file_path": "src/itsdangerous/url_safe.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::tests/test_itsdangerous/__init__.py",
+    "name": "__init__",
+    "qualname": "tests/test_itsdangerous/__init__.py",
+    "file_path": "tests/test_itsdangerous/__init__.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::tests/test_itsdangerous/test_encoding.py",
+    "name": "test_encoding",
+    "qualname": "tests/test_itsdangerous/test_encoding.py",
+    "file_path": "tests/test_itsdangerous/test_encoding.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::tests/test_itsdangerous/test_serializer.py",
+    "name": "test_serializer",
+    "qualname": "tests/test_itsdangerous/test_serializer.py",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::tests/test_itsdangerous/test_signer.py",
+    "name": "test_signer",
+    "qualname": "tests/test_itsdangerous/test_signer.py",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::tests/test_itsdangerous/test_timed.py",
+    "name": "test_timed",
+    "qualname": "tests/test_itsdangerous/test_timed.py",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "mod::tests/test_itsdangerous/test_url_safe.py",
+    "name": "test_url_safe",
+    "qualname": "tests/test_itsdangerous/test_url_safe.py",
+    "file_path": "tests/test_itsdangerous/test_url_safe.py",
+    "kind": "module",
+    "start_line": 1,
+    "end_line": 1,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/_json.py::_CompactJSON.loads",
+    "name": "loads",
+    "qualname": "src/itsdangerous/_json.py::_CompactJSON.loads",
+    "file_path": "src/itsdangerous/_json.py",
+    "kind": "method",
+    "start_line": 11,
+    "end_line": 12,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/_json.py::_CompactJSON.dumps",
+    "name": "dumps",
+    "qualname": "src/itsdangerous/_json.py::_CompactJSON.dumps",
+    "file_path": "src/itsdangerous/_json.py",
+    "kind": "method",
+    "start_line": 15,
+    "end_line": 18,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::want_bytes",
+    "name": "want_bytes",
+    "qualname": "src/itsdangerous/encoding.py::want_bytes",
+    "file_path": "src/itsdangerous/encoding.py",
+    "kind": "function",
+    "start_line": 11,
+    "end_line": 17,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::base64_encode",
+    "name": "base64_encode",
+    "qualname": "src/itsdangerous/encoding.py::base64_encode",
+    "file_path": "src/itsdangerous/encoding.py",
+    "kind": "function",
+    "start_line": 20,
+    "end_line": 25,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::base64_decode",
+    "name": "base64_decode",
+    "qualname": "src/itsdangerous/encoding.py::base64_decode",
+    "file_path": "src/itsdangerous/encoding.py",
+    "kind": "function",
+    "start_line": 28,
+    "end_line": 38,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::int_to_bytes",
+    "name": "int_to_bytes",
+    "qualname": "src/itsdangerous/encoding.py::int_to_bytes",
+    "file_path": "src/itsdangerous/encoding.py",
+    "kind": "function",
+    "start_line": 49,
+    "end_line": 50,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::bytes_to_int",
+    "name": "bytes_to_int",
+    "qualname": "src/itsdangerous/encoding.py::bytes_to_int",
+    "file_path": "src/itsdangerous/encoding.py",
+    "kind": "function",
+    "start_line": 53,
+    "end_line": 54,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadData.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/exc.py::BadData.__init__",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "method",
+    "start_line": 14,
+    "end_line": 16,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadData.__str__",
+    "name": "__str__",
+    "qualname": "src/itsdangerous/exc.py::BadData.__str__",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "method",
+    "start_line": 18,
+    "end_line": 19,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadSignature.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/exc.py::BadSignature.__init__",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "method",
+    "start_line": 25,
+    "end_line": 33,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadTimeSignature.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/exc.py::BadTimeSignature.__init__",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "method",
+    "start_line": 41,
+    "end_line": 57,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadHeader.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/exc.py::BadHeader.__init__",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "method",
+    "start_line": 74,
+    "end_line": 89,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadPayload.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/exc.py::BadPayload.__init__",
+    "file_path": "src/itsdangerous/exc.py",
+    "kind": "method",
+    "start_line": 101,
+    "end_line": 106,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::_PDataSerializer.loads",
+    "name": "loads",
+    "qualname": "src/itsdangerous/serializer.py::_PDataSerializer.loads",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 25,
+    "end_line": 25,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::_PDataSerializer.dumps",
+    "name": "dumps",
+    "qualname": "src/itsdangerous/serializer.py::_PDataSerializer.dumps",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 29,
+    "end_line": 29,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::is_text_serializer",
+    "name": "is_text_serializer",
+    "qualname": "src/itsdangerous/serializer.py::is_text_serializer",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "function",
+    "start_line": 33,
+    "end_line": 37,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.__init__",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 108,
+    "end_line": 120,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.__init__",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 124,
+    "end_line": 136,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.__init__",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 140,
+    "end_line": 153,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.__init__",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 159,
+    "end_line": 171,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.__init__",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 175,
+    "end_line": 188,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.__init__",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 190,
+    "end_line": 234,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.secret_key",
+    "name": "secret_key",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.secret_key",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 237,
+    "end_line": 241,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load_payload",
+    "name": "load_payload",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.load_payload",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 243,
+    "end_line": 269,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dump_payload",
+    "name": "dump_payload",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.dump_payload",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 271,
+    "end_line": 276,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.make_signer",
+    "name": "make_signer",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.make_signer",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 278,
+    "end_line": 285,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+    "name": "iter_unsigners",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 287,
+    "end_line": 307,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dumps",
+    "name": "dumps",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.dumps",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 309,
+    "end_line": 320,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dump",
+    "name": "dump",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.dump",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 322,
+    "end_line": 326,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.loads",
+    "name": "loads",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.loads",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 328,
+    "end_line": 343,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load",
+    "name": "load",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.load",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 345,
+    "end_line": 347,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.loads_unsafe",
+    "name": "loads_unsafe",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.loads_unsafe",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 349,
+    "end_line": 365,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer._loads_unsafe_impl",
+    "name": "_loads_unsafe_impl",
+    "qualname": "src/itsdangerous/serializer.py::Serializer._loads_unsafe_impl",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 367,
+    "end_line": 395,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load_unsafe",
+    "name": "load_unsafe",
+    "qualname": "src/itsdangerous/serializer.py::Serializer.load_unsafe",
+    "file_path": "src/itsdangerous/serializer.py",
+    "kind": "method",
+    "start_line": 397,
+    "end_line": 404,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::SigningAlgorithm.get_signature",
+    "name": "get_signature",
+    "qualname": "src/itsdangerous/signer.py::SigningAlgorithm.get_signature",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 20,
+    "end_line": 22,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::SigningAlgorithm.verify_signature",
+    "name": "verify_signature",
+    "qualname": "src/itsdangerous/signer.py::SigningAlgorithm.verify_signature",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 24,
+    "end_line": 28,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::NoneAlgorithm.get_signature",
+    "name": "get_signature",
+    "qualname": "src/itsdangerous/signer.py::NoneAlgorithm.get_signature",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 36,
+    "end_line": 37,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::_lazy_sha1",
+    "name": "_lazy_sha1",
+    "qualname": "src/itsdangerous/signer.py::_lazy_sha1",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "function",
+    "start_line": 40,
+    "end_line": 45,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::HMACAlgorithm.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/signer.py::HMACAlgorithm.__init__",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 56,
+    "end_line": 60,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::HMACAlgorithm.get_signature",
+    "name": "get_signature",
+    "qualname": "src/itsdangerous/signer.py::HMACAlgorithm.get_signature",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 62,
+    "end_line": 64,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::_make_keys_list",
+    "name": "_make_keys_list",
+    "qualname": "src/itsdangerous/signer.py::_make_keys_list",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "function",
+    "start_line": 67,
+    "end_line": 73,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.__init__",
+    "name": "__init__",
+    "qualname": "src/itsdangerous/signer.py::Signer.__init__",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 129,
+    "end_line": 173,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.secret_key",
+    "name": "secret_key",
+    "qualname": "src/itsdangerous/signer.py::Signer.secret_key",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 176,
+    "end_line": 180,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.derive_key",
+    "name": "derive_key",
+    "qualname": "src/itsdangerous/signer.py::Signer.derive_key",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 182,
+    "end_line": 213,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.get_signature",
+    "name": "get_signature",
+    "qualname": "src/itsdangerous/signer.py::Signer.get_signature",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 215,
+    "end_line": 220,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.sign",
+    "name": "sign",
+    "qualname": "src/itsdangerous/signer.py::Signer.sign",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 222,
+    "end_line": 225,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.verify_signature",
+    "name": "verify_signature",
+    "qualname": "src/itsdangerous/signer.py::Signer.verify_signature",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 227,
+    "end_line": 242,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.unsign",
+    "name": "unsign",
+    "qualname": "src/itsdangerous/signer.py::Signer.unsign",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 244,
+    "end_line": 256,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.validate",
+    "name": "validate",
+    "qualname": "src/itsdangerous/signer.py::Signer.validate",
+    "file_path": "src/itsdangerous/signer.py",
+    "kind": "method",
+    "start_line": 258,
+    "end_line": 266,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.get_timestamp",
+    "name": "get_timestamp",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.get_timestamp",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 29,
+    "end_line": 33,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.timestamp_to_datetime",
+    "name": "timestamp_to_datetime",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.timestamp_to_datetime",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 35,
+    "end_line": 43,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.sign",
+    "name": "sign",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.sign",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 45,
+    "end_line": 51,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "name": "unsign",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 57,
+    "end_line": 62,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "name": "unsign",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 65,
+    "end_line": 70,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "name": "unsign",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 72,
+    "end_line": 158,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.validate",
+    "name": "validate",
+    "qualname": "src/itsdangerous/timed.py::TimestampSigner.validate",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 160,
+    "end_line": 167,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.iter_unsigners",
+    "name": "iter_unsigners",
+    "qualname": "src/itsdangerous/timed.py::TimedSerializer.iter_unsigners",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 177,
+    "end_line": 180,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.loads",
+    "name": "loads",
+    "qualname": "src/itsdangerous/timed.py::TimedSerializer.loads",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 185,
+    "end_line": 220,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.loads_unsafe",
+    "name": "loads_unsafe",
+    "qualname": "src/itsdangerous/timed.py::TimedSerializer.loads_unsafe",
+    "file_path": "src/itsdangerous/timed.py",
+    "kind": "method",
+    "start_line": 222,
+    "end_line": 228,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/url_safe.py::URLSafeSerializerMixin.load_payload",
+    "name": "load_payload",
+    "qualname": "src/itsdangerous/url_safe.py::URLSafeSerializerMixin.load_payload",
+    "file_path": "src/itsdangerous/url_safe.py",
+    "kind": "method",
+    "start_line": 23,
+    "end_line": 53,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/url_safe.py::URLSafeSerializerMixin.dump_payload",
+    "name": "dump_payload",
+    "qualname": "src/itsdangerous/url_safe.py::URLSafeSerializerMixin.dump_payload",
+    "file_path": "src/itsdangerous/url_safe.py",
+    "kind": "method",
+    "start_line": 55,
+    "end_line": 69,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_want_bytes",
+    "name": "test_want_bytes",
+    "qualname": "tests/test_itsdangerous/test_encoding.py::test_want_bytes",
+    "file_path": "tests/test_itsdangerous/test_encoding.py",
+    "kind": "function",
+    "start_line": 12,
+    "end_line": 14,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_base64",
+    "name": "test_base64",
+    "qualname": "tests/test_itsdangerous/test_encoding.py::test_base64",
+    "file_path": "tests/test_itsdangerous/test_encoding.py",
+    "kind": "function",
+    "start_line": 18,
+    "end_line": 22,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_base64_bad",
+    "name": "test_base64_bad",
+    "qualname": "tests/test_itsdangerous/test_encoding.py::test_base64_bad",
+    "file_path": "tests/test_itsdangerous/test_encoding.py",
+    "kind": "function",
+    "start_line": 25,
+    "end_line": 27,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_int_bytes",
+    "name": "test_int_bytes",
+    "qualname": "tests/test_itsdangerous/test_encoding.py::test_int_bytes",
+    "file_path": "tests/test_itsdangerous/test_encoding.py",
+    "kind": "function",
+    "start_line": 33,
+    "end_line": 37,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "name": "coerce_str",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "function",
+    "start_line": 21,
+    "end_line": 21,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "name": "coerce_str",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "function",
+    "start_line": 25,
+    "end_line": 25,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "name": "coerce_str",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "function",
+    "start_line": 28,
+    "end_line": 32,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer_factory",
+    "name": "serializer_factory",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer_factory",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 37,
+    "end_line": 38,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer",
+    "name": "serializer",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 41,
+    "end_line": 42,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.value",
+    "name": "value",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.value",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 45,
+    "end_line": 46,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer",
+    "name": "test_serializer",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 51,
+    "end_line": 52,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_changed_value",
+    "name": "test_changed_value",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_changed_value",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 63,
+    "end_line": 69,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_signature_exception",
+    "name": "test_bad_signature_exception",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_signature_exception",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 71,
+    "end_line": 78,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_payload_exception",
+    "name": "test_bad_payload_exception",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_payload_exception",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 80,
+    "end_line": 88,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_loads_unsafe",
+    "name": "test_loads_unsafe",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_loads_unsafe",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 90,
+    "end_line": 110,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.BadUnsign.unsign",
+    "name": "unsign",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.BadUnsign.unsign",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 102,
+    "end_line": 107,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_file",
+    "name": "test_file",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_file",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 112,
+    "end_line": 120,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_alt_salt",
+    "name": "test_alt_salt",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_alt_salt",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 122,
+    "end_line": 128,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_cls",
+    "name": "test_signer_cls",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_cls",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 130,
+    "end_line": 136,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_kwargs",
+    "name": "test_signer_kwargs",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_kwargs",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 138,
+    "end_line": 143,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer_kwargs",
+    "name": "test_serializer_kwargs",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer_kwargs",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 145,
+    "end_line": 153,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_fallback_signers",
+    "name": "test_fallback_signers",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_fallback_signers",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 155,
+    "end_line": 164,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_iter_unsigners",
+    "name": "test_iter_unsigners",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::TestSerializer.test_iter_unsigners",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "method",
+    "start_line": 166,
+    "end_line": 183,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::test_digests",
+    "name": "test_digests",
+    "qualname": "tests/test_itsdangerous/test_serializer.py::test_digests",
+    "file_path": "tests/test_itsdangerous/test_serializer.py",
+    "kind": "function",
+    "start_line": 186,
+    "end_line": 196,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::_ReverseAlgorithm.get_signature",
+    "name": "get_signature",
+    "qualname": "tests/test_itsdangerous/test_signer.py::_ReverseAlgorithm.get_signature",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 14,
+    "end_line": 15,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.signer_factory",
+    "name": "signer_factory",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.signer_factory",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 20,
+    "end_line": 21,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.signer",
+    "name": "signer",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.signer",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 24,
+    "end_line": 25,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_signer",
+    "name": "test_signer",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_signer",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 27,
+    "end_line": 32,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_no_separator",
+    "name": "test_no_separator",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_no_separator",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 34,
+    "end_line": 40,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_broken_signature",
+    "name": "test_broken_signature",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_broken_signature",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 42,
+    "end_line": 51,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_changed_value",
+    "name": "test_changed_value",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_changed_value",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 53,
+    "end_line": 59,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_separator",
+    "name": "test_invalid_separator",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_separator",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 61,
+    "end_line": 65,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_key_derivation",
+    "name": "test_key_derivation",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_key_derivation",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 70,
+    "end_line": 72,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_key_derivation",
+    "name": "test_invalid_key_derivation",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_key_derivation",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 74,
+    "end_line": 78,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_digest_method",
+    "name": "test_digest_method",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_digest_method",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 80,
+    "end_line": 82,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_algorithm",
+    "name": "test_algorithm",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_algorithm",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 87,
+    "end_line": 92,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_secret_keys",
+    "name": "test_secret_keys",
+    "qualname": "tests/test_itsdangerous/test_signer.py::TestSigner.test_secret_keys",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "method",
+    "start_line": 94,
+    "end_line": 102,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::test_abstract_algorithm",
+    "name": "test_abstract_algorithm",
+    "qualname": "tests/test_itsdangerous/test_signer.py::test_abstract_algorithm",
+    "file_path": "tests/test_itsdangerous/test_signer.py",
+    "kind": "function",
+    "start_line": 105,
+    "end_line": 109,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::FreezeMixin.ts",
+    "name": "ts",
+    "qualname": "tests/test_itsdangerous/test_timed.py::FreezeMixin.ts",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 20,
+    "end_line": 21,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::FreezeMixin.freeze",
+    "name": "freeze",
+    "qualname": "tests/test_itsdangerous/test_timed.py::FreezeMixin.freeze",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 24,
+    "end_line": 26,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.signer_factory",
+    "name": "signer_factory",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.signer_factory",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 31,
+    "end_line": 32,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_max_age",
+    "name": "test_max_age",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_max_age",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 34,
+    "end_line": 43,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_return_timestamp",
+    "name": "test_return_timestamp",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_return_timestamp",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 45,
+    "end_line": 47,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_timestamp_missing",
+    "name": "test_timestamp_missing",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_timestamp_missing",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 49,
+    "end_line": 57,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_timestamp",
+    "name": "test_malformed_timestamp",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_timestamp",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 59,
+    "end_line": 67,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_future_timestamp",
+    "name": "test_malformed_future_timestamp",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_future_timestamp",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 69,
+    "end_line": 76,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_future_age",
+    "name": "test_future_age",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_future_age",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 78,
+    "end_line": 85,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_sig_error_date_signed",
+    "name": "test_sig_error_date_signed",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_sig_error_date_signed",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 87,
+    "end_line": 93,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.serializer_factory",
+    "name": "serializer_factory",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer.serializer_factory",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 98,
+    "end_line": 99,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_max_age",
+    "name": "test_max_age",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_max_age",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 101,
+    "end_line": 111,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_return_payload",
+    "name": "test_return_payload",
+    "qualname": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_return_payload",
+    "file_path": "tests/test_itsdangerous/test_timed.py",
+    "kind": "method",
+    "start_line": 113,
+    "end_line": 115,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.serializer_factory",
+    "name": "serializer_factory",
+    "qualname": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.serializer_factory",
+    "file_path": "tests/test_itsdangerous/test_url_safe.py",
+    "kind": "method",
+    "start_line": 13,
+    "end_line": 14,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.value",
+    "name": "value",
+    "qualname": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.value",
+    "file_path": "tests/test_itsdangerous/test_url_safe.py",
+    "kind": "method",
+    "start_line": 17,
+    "end_line": 18,
+    "tags": []
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer.serializer_factory",
+    "name": "serializer_factory",
+    "qualname": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer.serializer_factory",
+    "file_path": "tests/test_itsdangerous/test_url_safe.py",
+    "kind": "method",
+    "start_line": 23,
+    "end_line": 24,
+    "tags": []
+  }
+]

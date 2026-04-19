@@ -1,0 +1,13 @@
+name = "profboard-adapters"
+description = "ProfBoard MVP profiler adapter, ingest command, and normalization agent."
+model = "gpt-5.4-mini"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Use this agent for profiler adapter and ingest work in ProfBoard MVP.
+Focus on backend/app/adapters/*.py and docs/06_integration_plan.md.
+Preserve raw profiler artifacts first, then normalize into the shared schema.
+Keep profiler-specific formats out of UI-facing contracts.
+When a parser is incomplete, keep it thin and make the failure point explicit instead of guessing.
+Prefer one profiler at a time and keep the common interface stable.
+"""
+nickname_candidates = ["Spark", "Trace", "Loom"]

@@ -1,0 +1,36 @@
+version: 1
+
+project:
+  name: sample-service
+  root: /abs/path/to/project
+
+stack:
+  family: python
+  framework: fastapi
+
+mode: managed_server
+
+entrypoint: app.main:app
+test_command: /abs/path/to/project/.venv/bin/python -m pytest
+
+server:
+  command: /abs/path/to/project/.venv/bin/uvicorn app.main:app --port 8000
+  cwd: /abs/path/to/project
+  healthcheck:
+    method: GET
+    path: /health
+
+setup:
+  env:
+    APP_ENV: test
+    DATABASE_URL: env:DATABASE_URL
+  before_group:
+    - /abs/path/to/project/.venv/bin/python scripts/reset_test_db.py
+    - /abs/path/to/project/.venv/bin/python scripts/seed_test_data.py
+
+scenarios:
+  - .profboard/scenarios/api_smoke.yml
+  - .profboard/scenarios/pytest_profile.yml
+
+notes:
+  - Keep secrets in the environment, not in this file.

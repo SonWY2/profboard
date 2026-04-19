@@ -1,0 +1,922 @@
+[
+  {
+    "symbol_id": "sym::src/itsdangerous/_json.py::_CompactJSON.loads",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/_json.py::_CompactJSON.dumps",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::want_bytes",
+    "cpu_pct": 4.55,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 2.31
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::base64_encode",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::base64_decode",
+    "cpu_pct": 4.55,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 3.03
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::int_to_bytes",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/encoding.py::bytes_to_int",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadData.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadData.__str__",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadSignature.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadTimeSignature.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadHeader.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/exc.py::BadPayload.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::_PDataSerializer.loads",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::_PDataSerializer.dumps",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::is_text_serializer",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.__init__",
+    "cpu_pct": 15.92,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 10.11
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.secret_key",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load_payload",
+    "cpu_pct": 9.1,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 4.98
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dump_payload",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.make_signer",
+    "cpu_pct": 4.55,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.95
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+    "cpu_pct": 13.65,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 8.02
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dumps",
+    "cpu_pct": 4.55,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 3.39
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.dump",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.loads",
+    "cpu_pct": 6.82,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 4.19
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.loads_unsafe",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer._loads_unsafe_impl",
+    "cpu_pct": 13.65,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 7.3
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/serializer.py::Serializer.load_unsafe",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::SigningAlgorithm.get_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::SigningAlgorithm.verify_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::NoneAlgorithm.get_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::_lazy_sha1",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::HMACAlgorithm.__init__",
+    "cpu_pct": 4.55,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 1.59
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::HMACAlgorithm.get_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::_make_keys_list",
+    "cpu_pct": 6.82,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 3.47
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.__init__",
+    "cpu_pct": 13.65,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 8.38
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.secret_key",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.derive_key",
+    "cpu_pct": 13.65,
+    "wall_ms": 26.4,
+    "alloc_mb": 0.0,
+    "invocations": 132,
+    "hot_score": 10.54
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.get_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 2.24
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.sign",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.verify_signature",
+    "cpu_pct": 9.1,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 4.98
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.unsign",
+    "cpu_pct": 6.82,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 4.19
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/signer.py::Signer.validate",
+    "cpu_pct": 4.55,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.95
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.get_timestamp",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.timestamp_to_datetime",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.sign",
+    "cpu_pct": 2.27,
+    "wall_ms": 14.4,
+    "alloc_mb": 0.0,
+    "invocations": 72,
+    "hot_score": 2.96
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.unsign",
+    "cpu_pct": 31.85,
+    "wall_ms": 43.2,
+    "alloc_mb": 0.0,
+    "invocations": 216,
+    "hot_score": 29.83
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimestampSigner.validate",
+    "cpu_pct": 4.55,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.95
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.iter_unsigners",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.loads",
+    "cpu_pct": 9.1,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 4.98
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/timed.py::TimedSerializer.loads_unsafe",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/url_safe.py::URLSafeSerializerMixin.load_payload",
+    "cpu_pct": 11.38,
+    "wall_ms": 16.8,
+    "alloc_mb": 0.0,
+    "invocations": 84,
+    "hot_score": 7.0
+  },
+  {
+    "symbol_id": "sym::src/itsdangerous/url_safe.py::URLSafeSerializerMixin.dump_payload",
+    "cpu_pct": 6.82,
+    "wall_ms": 14.4,
+    "alloc_mb": 0.0,
+    "invocations": 72,
+    "hot_score": 4.55
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_want_bytes",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_base64",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_base64_bad",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_encoding.py::test_int_bytes",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::coerce_str",
+    "cpu_pct": 4.55,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 2.31
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer_factory",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.serializer",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.value",
+    "cpu_pct": 2.27,
+    "wall_ms": 2.4,
+    "alloc_mb": 0.0,
+    "invocations": 12,
+    "hot_score": 1.16
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_changed_value",
+    "cpu_pct": 2.27,
+    "wall_ms": 28.8,
+    "alloc_mb": 0.0,
+    "invocations": 144,
+    "hot_score": 5.12
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_signature_exception",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_bad_payload_exception",
+    "cpu_pct": 2.27,
+    "wall_ms": 16.8,
+    "alloc_mb": 0.0,
+    "invocations": 84,
+    "hot_score": 3.32
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_loads_unsafe",
+    "cpu_pct": 4.55,
+    "wall_ms": 26.4,
+    "alloc_mb": 0.0,
+    "invocations": 132,
+    "hot_score": 5.55
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.BadUnsign.unsign",
+    "cpu_pct": 4.55,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 2.31
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_file",
+    "cpu_pct": 2.27,
+    "wall_ms": 24.0,
+    "alloc_mb": 0.0,
+    "invocations": 120,
+    "hot_score": 4.4
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_alt_salt",
+    "cpu_pct": 2.27,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 2.24
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_cls",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_signer_kwargs",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_serializer_kwargs",
+    "cpu_pct": 4.55,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 3.03
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_fallback_signers",
+    "cpu_pct": 2.27,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 2.24
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::TestSerializer.test_iter_unsigners",
+    "cpu_pct": 4.55,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 2.67
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_serializer.py::test_digests",
+    "cpu_pct": 2.27,
+    "wall_ms": 16.8,
+    "alloc_mb": 0.0,
+    "invocations": 84,
+    "hot_score": 3.32
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::_ReverseAlgorithm.get_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 0.0,
+    "alloc_mb": 0.0,
+    "invocations": 0,
+    "hot_score": 0.8
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.signer_factory",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.signer",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_signer",
+    "cpu_pct": 2.27,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 2.24
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_no_separator",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_broken_signature",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_changed_value",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_separator",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_key_derivation",
+    "cpu_pct": 2.27,
+    "wall_ms": 9.6,
+    "alloc_mb": 0.0,
+    "invocations": 48,
+    "hot_score": 2.24
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_invalid_key_derivation",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_digest_method",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_algorithm",
+    "cpu_pct": 4.55,
+    "wall_ms": 16.8,
+    "alloc_mb": 0.0,
+    "invocations": 84,
+    "hot_score": 4.11
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::TestSigner.test_secret_keys",
+    "cpu_pct": 2.27,
+    "wall_ms": 14.4,
+    "alloc_mb": 0.0,
+    "invocations": 72,
+    "hot_score": 2.96
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_signer.py::test_abstract_algorithm",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::FreezeMixin.ts",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::FreezeMixin.freeze",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.signer_factory",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_max_age",
+    "cpu_pct": 2.27,
+    "wall_ms": 16.8,
+    "alloc_mb": 0.0,
+    "invocations": 84,
+    "hot_score": 3.32
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_return_timestamp",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_timestamp_missing",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_timestamp",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_malformed_future_timestamp",
+    "cpu_pct": 2.27,
+    "wall_ms": 7.2,
+    "alloc_mb": 0.0,
+    "invocations": 36,
+    "hot_score": 1.88
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_future_age",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimestampSigner.test_sig_error_date_signed",
+    "cpu_pct": 2.27,
+    "wall_ms": 12.0,
+    "alloc_mb": 0.0,
+    "invocations": 60,
+    "hot_score": 2.6
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.serializer_factory",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_max_age",
+    "cpu_pct": 2.27,
+    "wall_ms": 19.2,
+    "alloc_mb": 0.0,
+    "invocations": 96,
+    "hot_score": 3.68
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_timed.py::TestTimedSerializer.test_return_payload",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.serializer_factory",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer.value",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  },
+  {
+    "symbol_id": "sym::tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer.serializer_factory",
+    "cpu_pct": 2.27,
+    "wall_ms": 4.8,
+    "alloc_mb": 0.0,
+    "invocations": 24,
+    "hot_score": 1.52
+  }
+]
